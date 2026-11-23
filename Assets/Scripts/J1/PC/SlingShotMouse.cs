@@ -1,6 +1,7 @@
 
-using UnityEngine;
 using System.Collections;
+using UnityEngine;
+using UnityEngine.UIElements;
 
 [RequireComponent(typeof(LineRenderer))]
 public class SlingShotMouse : MonoBehaviour
@@ -87,6 +88,23 @@ public class SlingShotMouse : MonoBehaviour
 
             StartCoroutine(CrearSiguienteProyectil());
         }
+
+        Vector2 direccion = (Vector2)puntoLanzamiento.position
+                  - proyectilActual.position;
+
+        if (direccion.sqrMagnitude > 0.001f)
+        {
+            float angulo = Mathf.Atan2(direccion.y, direccion.x) * Mathf.Rad2Deg;
+
+            proyectilActual.transform.rotation =
+                Quaternion.Euler(0f, 0f, angulo + 90);
+        }
+
+    //    if (!arrastrando && proyectilActual != null &&
+    //proyectilActual.bodyType == RigidbodyType2D.Dynamic)
+    //    {
+    //        ActualizarRotacionEnVuelo();
+    //    }
     }
 
     void CrearProyectil()
@@ -96,6 +114,8 @@ public class SlingShotMouse : MonoBehaviour
             posicionInicial,
             Quaternion.identity
         );
+
+
 
         proyectilActual.bodyType = RigidbodyType2D.Kinematic;
         proyectilActual.gravityScale = 0f;
@@ -117,23 +137,68 @@ public class SlingShotMouse : MonoBehaviour
 
     void DibujarTrayectoria()
     {
-        Vector2 velocidad =
-            (posicionInicial - proyectilActual.position) * fuerza;
+        if (linea == null || proyectilActual == null || puntoLanzamiento == null)
+            return;
 
-        Vector2 gravedad = Physics2D.gravity;
+        int puntos = 15;
+        float intervalo = 0.08f;
 
-        linea.positionCount = puntosTrayectoria;
+        Vector2 posicion = proyectilActual.position;
 
-        for (int i = 0; i < puntosTrayectoria; i++)
+        Vector2 velocidadInicial =
+            ((Vector2)puntoLanzamiento.position - posicion) * fuerza;
+
+        linea.positionCount = puntos;
+
+        for (int i = 0; i < puntos; i++)
         {
-            float t = i * tiempoEntrePuntos;
+            float t = i * intervalo;
 
-            Vector2 punto =
-                proyectilActual.position
-                + velocidad * t
-                + 0.5f * gravedad * t * t;
+            Vector2 punto = posicion
+                + velocidadInicial * t
+                + 0.5f * Physics2D.gravity * t * t;
 
             linea.SetPosition(i, new Vector3(punto.x, punto.y, 0f));
         }
+
+        Gradient gradiente = new Gradient();
+
+        gradiente.SetKeys(
+            new GradientColorKey[]
+            {
+            new GradientColorKey(Color.white, 0f),
+            new GradientColorKey(Color.white, 1f)
+            },
+            new GradientAlphaKey[]
+            {
+            new GradientAlphaKey(1f, 0f),
+            new GradientAlphaKey(0f, 1f)
+            }
+        );
+
+        linea.colorGradient = gradiente;
     }
+
+
+    //void ActualizarRotacionEnVuelo()
+    //{
+    //    if (proyectilActual == null)
+    //        return;
+
+    //    Vector2 velocidad = proyectilActual.linearVelocity;
+
+    //    Debug.Log("Velocidad del proyectil: " + velocidad);
+
+    //    if (velocidad.sqrMagnitude < 0.01f)
+    //        return;
+
+    //    float angulo = Mathf.Atan2(
+    //        velocidad.y,
+    //        velocidad.x
+    //    ) * Mathf.Rad2Deg;
+
+    //    proyectilActual.MoveRotation(angulo);
+    //}
+
+
 }

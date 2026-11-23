@@ -179,6 +179,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7907927923732376898, guid: 8883f74ed016af04a9038395ab77e3a0, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -306,7 +310,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -327,7 +331,7 @@ LineRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Positions:
   - {x: 0, y: 0, z: 0}
@@ -353,7 +357,7 @@ LineRenderer:
     colorGradient:
       serializedVersion: 2
       key0: {r: 1, g: 1, b: 1, a: 1}
-      key1: {r: 1, g: 1, b: 1, a: 1}
+      key1: {r: 1, g: 1, b: 1, a: 0}
       key2: {r: 0, g: 0, b: 0, a: 0}
       key3: {r: 0, g: 0, b: 0, a: 0}
       key4: {r: 0, g: 0, b: 0, a: 0}
@@ -377,7 +381,7 @@ LineRenderer:
       atime6: 0
       atime7: 0
       m_Mode: 0
-      m_ColorSpace: -1
+      m_ColorSpace: 0
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
     numCornerVertices: 0
@@ -390,7 +394,12 @@ LineRenderer:
   m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
---- !u!114 &1452822184
+--- !u!4 &1452822188 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6558136809088458864, guid: cda3198d91eb513449e5535de7c0367a, type: 3}
+  m_PrefabInstance: {fileID: 7194320750579741228}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1452822189
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -399,15 +408,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 1452822177}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 98fbc45014e701e48bd2064386ab9aac, type: 3}
+  m_Script: {fileID: 11500000, guid: e9b2fed4bd7eb594cb0eba459b1626fa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SlingshotMovil
-  proyectil: {fileID: 5545960072704021724, guid: b1809a6604559e3408ebea7dc0333dc5, type: 3}
-  puntoLanzamiento: {fileID: 6558136809088458864, guid: cda3198d91eb513449e5535de7c0367a, type: 3}
-  fuerza: 8
+  m_EditorClassIdentifier: Assembly-CSharp::SlingShotMouse
+  prefabProyectil: {fileID: 5545960072704021724, guid: b1809a6604559e3408ebea7dc0333dc5, type: 3}
+  puntoLanzamiento: {fileID: 1452822188}
+  fuerza: 13
   distanciaMaxima: 2
-  puntosTrayectoria: 30
-  tiempoTrayectoria: 0.08
+  puntosTrayectoria: 10
+  tiempoEntrePuntos: 0.08
+  tiempoParaSiguiente: 0.5
 --- !u!1 &1776040919
 GameObject:
   m_ObjectHideFlags: 0
@@ -817,7 +827,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6558136809088458864, guid: cda3198d91eb513449e5535de7c0367a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.57
+      value: 1.484
       objectReference: {fileID: 0}
     - target: {fileID: 6558136809088458864, guid: cda3198d91eb513449e5535de7c0367a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -852,8 +862,16 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7575266923123242520, guid: cda3198d91eb513449e5535de7c0367a, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7575266923123242520, guid: cda3198d91eb513449e5535de7c0367a, type: 3}
       propertyPath: m_IsTrigger
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8843491690881060095, guid: cda3198d91eb513449e5535de7c0367a, type: 3}
+      propertyPath: m_BodyType
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -864,7 +882,7 @@ PrefabInstance:
       addedObject: {fileID: 1452822183}
     - targetCorrespondingSourceObject: {fileID: 336351801817795052, guid: cda3198d91eb513449e5535de7c0367a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1452822184}
+      addedObject: {fileID: 1452822189}
   m_SourcePrefab: {fileID: 100100000, guid: cda3198d91eb513449e5535de7c0367a, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
