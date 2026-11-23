@@ -99,13 +99,34 @@ public class SlingShotMouse : MonoBehaviour
             proyectilActual.transform.rotation =
                 Quaternion.Euler(0f, 0f, angulo + 90);
         }
-
-    //    if (!arrastrando && proyectilActual != null &&
-    //proyectilActual.bodyType == RigidbodyType2D.Dynamic)
-    //    {
-    //        ActualizarRotacionEnVuelo();
-    //    }
     }
+
+
+    void FixedUpdate()
+    {
+        if (proyectilActual == null || arrastrando)
+            return;
+
+        if (proyectilActual.bodyType != RigidbodyType2D.Dynamic)
+            return;
+
+        Vector2 velocidad = proyectilActual.linearVelocity;
+
+        if (velocidad.sqrMagnitude < 0.01f)
+            return;
+
+        // Dirección real del movimiento, entre -180 y 180 grados.
+        float anguloMovimiento =
+            Mathf.Atan2(velocidad.y, velocidad.x) * Mathf.Rad2Deg;
+
+        // Ajuste: el sprite apunta hacia abajo cuando Z = 0.
+        float anguloObjetivo = anguloMovimiento + 90f;
+
+        // Girar directamente al ángulo necesario.
+        proyectilActual.MoveRotation(anguloObjetivo);
+    }
+
+
 
     void CrearProyectil()
     {
@@ -180,25 +201,9 @@ public class SlingShotMouse : MonoBehaviour
     }
 
 
-    //void ActualizarRotacionEnVuelo()
-    //{
-    //    if (proyectilActual == null)
-    //        return;
 
-    //    Vector2 velocidad = proyectilActual.linearVelocity;
 
-    //    Debug.Log("Velocidad del proyectil: " + velocidad);
 
-    //    if (velocidad.sqrMagnitude < 0.01f)
-    //        return;
-
-    //    float angulo = Mathf.Atan2(
-    //        velocidad.y,
-    //        velocidad.x
-    //    ) * Mathf.Rad2Deg;
-
-    //    proyectilActual.MoveRotation(angulo);
-    //}
 
 
 }
