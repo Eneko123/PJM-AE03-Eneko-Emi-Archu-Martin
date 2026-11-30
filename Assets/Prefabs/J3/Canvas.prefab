@@ -1702,7 +1702,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &8742875182746599036
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2449,7 +2449,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4489227180615264445
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2748,12 +2748,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75b2ca5a0fba0be4c80ce33093323bf7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ui_juegoAR
-  m_inicio: {fileID: 0}
-  m_camera: {fileID: 0}
-  m_asegurador: {fileID: 0}
-  m_game: {fileID: 0}
-  m_vicyder: {fileID: 0}
-  texto: {fileID: 8044823053779290228}
+  m_inicio: {fileID: 1873512877263522361}
+  m_camera: {fileID: 6957967421431652746}
+  m_asegurador: {fileID: 1253182600652347986}
+  m_game: {fileID: 5445595574075730449}
+  m_vicyder: {fileID: 1884489562831507139}
+  t_vicyder: {fileID: 680358639526722736}
+  b_ataque: {fileID: 130673800363123128}
+  b_defensa: {fileID: 7562440427015843452}
 --- !u!1 &9205154549104574864
 GameObject:
   m_ObjectHideFlags: 0

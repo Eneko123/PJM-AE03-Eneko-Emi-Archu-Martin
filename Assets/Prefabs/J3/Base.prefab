@@ -44,6 +44,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e2f6bb53c76d0d4aae091a05d60fbb7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Npc
+  nombre: Kitty beast
+  vida: 100
+  ataque: 20
+  defensa: 10
+  enemigo: 0
+  comportamiento_jug: {fileID: 0}
+  comportamiento_npc: {fileID: 0}
 --- !u!1 &6096484762617230367
 GameObject:
   m_ObjectHideFlags: 0
@@ -56,6 +63,7 @@ GameObject:
   - component: {fileID: 7256967726142815351}
   - component: {fileID: 2127165505398973287}
   - component: {fileID: 889072045313138537}
+  - component: {fileID: 4279650104892730358}
   m_Layer: 0
   m_Name: Base
   m_TagString: Untagged
@@ -160,6 +168,25 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &4279650104892730358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6096484762617230367}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a87a1454d9a42d4c89d0039b8c1dff5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Criaturas
+  nombre: Kitty beast
+  vida: 100
+  ataque: 20
+  defensa: 10
+  enemigo: 0
+  comportamiento_jug: {fileID: 2630554658442136170}
+  comportamiento_npc: {fileID: 7133945961859309546}
 --- !u!1 &7133945961859309546
 GameObject:
   m_ObjectHideFlags: 0
@@ -204,3 +231,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 596c7bdd422f79f4bac0b9e984af2561, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Jug
+  nombre: Kitty beast
+  vida: 100
+  ataque: 20
+  defensa: 10
+  enemigo: 0
+  comportamiento_jug: {fileID: 0}
+  comportamiento_npc: {fileID: 0}

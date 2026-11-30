@@ -24,16 +24,26 @@ MonoBehaviour:
       m_GuidLow: 5608193053683920928
       m_GuidHigh: 16055400696459082409
     m_Size: {x: 0, y: 0}
-    m_SpecifySize: 0
+    m_SpecifySize: 1
     m_Name: Kitty
     m_Texture: {fileID: 0}
   - m_SerializedGuid:
       m_GuidLow: 5165265844694644971
       m_GuidHigh: 1077095832376588426
     m_SerializedTextureGuid:
-      m_GuidLow: 0
-      m_GuidHigh: 0
+      m_GuidLow: 15466490168783543744
+      m_GuidHigh: 603014766100627624
     m_Size: {x: 0, y: 0}
     m_SpecifySize: 0
-    m_Name: 
+    m_Name: Bunny
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5493722832137126226
+      m_GuidHigh: 13711456716966156468
+    m_SerializedTextureGuid:
+      m_GuidLow: 10107311162734052691
+      m_GuidHigh: 13075402641774074905
+    m_Size: {x: 0, y: 0}
+    m_SpecifySize: 0
+    m_Name: Doggy
     m_Texture: {fileID: 0}
