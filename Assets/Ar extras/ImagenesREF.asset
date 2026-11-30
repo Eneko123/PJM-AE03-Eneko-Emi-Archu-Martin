@@ -21,6 +21,16 @@ MonoBehaviour:
       m_GuidLow: 4618784634832614380
       m_GuidHigh: 6675365039015519919
     m_SerializedTextureGuid:
+      m_GuidLow: 5608193053683920928
+      m_GuidHigh: 16055400696459082409
+    m_Size: {x: 0, y: 0}
+    m_SpecifySize: 0
+    m_Name: Kitty
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 5165265844694644971
+      m_GuidHigh: 1077095832376588426
+    m_SerializedTextureGuid:
       m_GuidLow: 0
       m_GuidHigh: 0
     m_Size: {x: 0, y: 0}
