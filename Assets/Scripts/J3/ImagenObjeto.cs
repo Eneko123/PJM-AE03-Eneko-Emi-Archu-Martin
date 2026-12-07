@@ -50,6 +50,9 @@ public class ImagenAObjeto : MonoBehaviour
     {
         string nombre = imagen.referenceImage.name;
 
+        // Protección: si el nombre es null o vacío, salimos
+        if (string.IsNullOrEmpty(nombre)) return;
+
         // Si esta imagen no tiene prefab asignado, la ignoramos
         if (!prefabs.ContainsKey(nombre)) return;
 

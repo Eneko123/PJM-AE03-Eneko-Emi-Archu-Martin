@@ -1,65 +1,66 @@
+using System.Collections.Generic;
+using System.Collections;
 using UnityEngine;
 
 public class GestorCombate : MonoBehaviour
 {
-    public Criaturas jugador;
-    public Criaturas enemigo;
+    public static GestorCombate Instance;
 
-    private bool turnoJugador = true;
-    private bool combateTerminado = false;
+    public GameObject panelBotones;   // botones Atacar/Defender del canvas
+    public GameObject panelFin;       // pantalla de victoria/derrota
 
-    void Start()
+    List<Criaturas> criaturas = new List<Criaturas>();
+    bool jugadorHaElegido;
+    string accionJugador;
+
+    void Awake() { Instance = this; }
+
+    public void Registrar(Criaturas c)
     {
-        Debug.Log("¡Comienza el combate!");
+        if (criaturas.Contains(c) || criaturas.Count >= 2) return;
+
+        // El primero en registrarse es Jugador, el segundo NPC
+        c.control = criaturas.Count == 0 ? Control.Jugador : Control.NPC;
+        criaturas.Add(c);
+
+        if (criaturas.Count == 2) StartCoroutine(BucleCombate());
     }
 
-    // Llama a este método desde un botón de la UI
-    public void BotonAtacar()
+    IEnumerator BucleCombate()
     {
-        if (combateTerminado || !turnoJugador) return;
-
-        EjecutarAtaque(jugador, enemigo);
-        FinalizarTurno();
-    }
-
-    void EjecutarAtaque(Criaturas atacante, Criaturas objetivo)
-    {
-        int dano = objetivo.RecibirAtaque(atacante.ataque);
-
-        if (dano == 0)
-            Debug.Log($"{atacante.nombre} ataca, pero {objetivo.nombre} bloquea todo el daño.");
-        else
-            Debug.Log($"{atacante.nombre} causa {dano} de daño a {objetivo.nombre}. Vida restante: {objetivo.vida}");
-    }
-
-    void FinalizarTurno()
-    {
-        if (!enemigo.EstaVivo)
+        int turno = 0;
+        while (criaturas[0].EstaViva() && criaturas[1].EstaViva())
         {
-            Terminar("¡Ganaste!");
-            return;
+            Criaturas actual = criaturas[turno];
+            Criaturas rival = criaturas[1 - turno];
+
+            if (actual.control == Control.Jugador)
+            {
+                panelBotones.SetActive(true);
+                jugadorHaElegido = false;
+                yield return new WaitUntil(() => jugadorHaElegido); // espera al botón
+                panelBotones.SetActive(false);
+
+                if (accionJugador == "atacar") actual.Atacar(rival);
+                else actual.Defender();
+            }
+            else
+            {
+                yield return new WaitForSeconds(1f);
+                if (Random.value < 0.6f) actual.Atacar(rival);   // aleatorio
+                else actual.Defender();
+            }
+
+            yield return new WaitForSeconds(0.5f);
+            turno = 1 - turno;
         }
 
-        turnoJugador = false;
-        Invoke(nameof(TurnoEnemigo), 1f); // pequeña pausa para que se vea natural
+        bool jugadorGana = criaturas.Find(c => c.control == Control.Jugador).EstaViva();
+        panelFin.SetActive(true);
+        Debug.Log(jugadorGana ? "VICTORIA" : "DERROTA");
     }
 
-    void TurnoEnemigo()
-    {
-        EjecutarAtaque(enemigo, jugador);
-
-        if (!jugador.EstaVivo)
-        {
-            Terminar("Perdiste...");
-            return;
-        }
-
-        turnoJugador = true;
-    }
-
-    void Terminar(string mensaje)
-    {
-        combateTerminado = true;
-        Debug.Log(mensaje);
-    }
+    // Se enlazan a los botones del Canvas (OnClick)
+    public void BotonAtacar() { accionJugador = "atacar"; jugadorHaElegido = true; }
+    public void BotonDefender() { accionJugador = "defender"; jugadorHaElegido = true; }
 }

@@ -1,32 +1,31 @@
-using System;
-using UnityEditor.UI;
 using UnityEngine;
+
+public enum Control { Jugador, NPC }
 
 public class Criaturas : MonoBehaviour
 {
-    public string nombre = "Kitty beast";
-    public int vida = 100;
-    public int ataque = 20;
-    public int defensa = 10;
+    public string nombre;          
+    public int vidaMax = 100;
+    public int ataque = 15;
+    public int defensa = 5;
 
+    [HideInInspector] public int vida;
+    [HideInInspector] public bool defendiendo;
+    [HideInInspector] public Control control;   // lo asigna el manager
 
-    public bool enemigo;
-    private GameObject comportamiento_jug;
-    private GameObject comportamiento_npc;
+    void Awake() { vida = vidaMax; }
 
-    private void Start()
+    // Se llama automáticamente cuando el objeto aparece en escena
+    void Start() { GestorCombate.Instance.Registrar(this); }
+
+    public void Atacar(Criaturas objetivo)
     {
-        if (enemigo) { comportamiento_jug.SetActive(false); comportamiento_npc.SetActive(true); }
-        else comportamiento_jug.SetActive(true); comportamiento_npc.SetActive(false);
+        int daño = ataque;
+        if (objetivo.defendiendo) daño = Mathf.Max(1, daño - objetivo.defensa * 2);
+        objetivo.vida -= daño;
+        objetivo.defendiendo = false;
     }
 
-    public bool EstaVivo => vida > 0;
-
-    // Calcula y aplica el daño recibido. Devuelve el daño real.
-    public int RecibirAtaque(int ataqueEnemigo)
-    {
-        int dano = Mathf.Max(0, ataqueEnemigo - defensa);
-        vida = Mathf.Max(0, vida - dano);
-        return dano;
-    }
+    public void Defender() { defendiendo = true; }
+    public bool EstaViva() => vida > 0;
 }
