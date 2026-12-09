@@ -29,10 +29,10 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
-        if (instance == null)
-        {
-            instance = this;
-        }
+        if (instance != null && instance != this) { Destroy(gameObject); return; }
+        instance = this;
+        DontDestroyOnLoad(gameObject);
+        LoadRecords();
     }
 
     private void OnDestroy()
@@ -95,5 +95,15 @@ public class GameManager : MonoBehaviour
         public bool newBestTimer2;
         public bool newBestEnemysDefeated;
         public bool newBestTimer3;
+    }
+
+    void LoadRecords()
+    {
+        bestOleadaMax = PlayerPrefs.GetInt("Record_Oleada", 0);
+        bestTimerMG1 = PlayerPrefs.GetFloat("Record_TimerMG1", 0f);
+        bestCorrectQuestinos = PlayerPrefs.GetInt("Record_Questions", 0);
+        bestTimerMG2 = PlayerPrefs.GetFloat("Record_TimerMG2", 0f);
+        bestEnemysFrequentlyDefeated = PlayerPrefs.GetInt("Record_EnemyDefeated", 0);
+        bestTimerMG3 = PlayerPrefs.GetFloat("Record_TimerMG3", 0f);
     }
 }
