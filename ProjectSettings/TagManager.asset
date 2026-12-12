@@ -5,6 +5,10 @@ TagManager:
   serializedVersion: 3
   tags:
   - pinchoTornillo
+  - PERDER
+  - SUELO
+  - AGUJA
+  - CRUCIFIJO
   layers:
   - Default
   - TransparentFX
