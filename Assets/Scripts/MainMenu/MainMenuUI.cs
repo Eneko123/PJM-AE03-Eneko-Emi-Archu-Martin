@@ -1,25 +1,17 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class MainMenuUI : MonoBehaviour
+public class MenuEscenas : MonoBehaviour
 {
-    public Button playMG1;
-    public Button playMG2;
-    public Button playMG3;
-    public Button ranking;
-    public Button exit;
-
-    public GameManager gm;
+    public Button boton1, boton2, boton3, boton4;
+    public int escena1 = 1, escena2 = 2, escena3 = 3, escena4 = 4;
 
     void Start()
     {
-        gm = GameManager.instance;
-        playMG1.onClick.AddListener(() => gm.ChangeScene("MiniGame1Base"));
-        playMG2.onClick.AddListener(() => gm.ChangeScene("MiniGame2GPS"));
-        playMG3.onClick.AddListener(() => gm.ChangeScene("MiniGame3AR"));
-        ranking.onClick.AddListener(() => gm.ChangeScene("Ranking"));
-        exit.onClick.AddListener(gm.Quit);
+        boton1.onClick.AddListener(() => SceneManager.LoadScene(escena1));
+        boton2.onClick.AddListener(() => SceneManager.LoadScene(escena2));
+        boton3.onClick.AddListener(() => SceneManager.LoadScene(escena3));
+        boton4.onClick.AddListener(() => SceneManager.LoadScene(escena4));
     }
 }
