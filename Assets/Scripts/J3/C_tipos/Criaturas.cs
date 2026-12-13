@@ -16,7 +16,7 @@ public class Criaturas : MonoBehaviour
     void Awake() { vida = vidaMax; }
 
     // Se llama automáticamente cuando el objeto aparece en escena
-    void Start() { GestorCombate.Instance.Registrar(this); }
+    void Start() { if (GestorCombate.Instance != null) GestorCombate.Instance.Registrar(this); }
 
     public void Atacar(Criaturas objetivo)
     {

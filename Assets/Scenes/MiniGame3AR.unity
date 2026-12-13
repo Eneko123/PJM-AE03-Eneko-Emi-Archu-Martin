@@ -427,8 +427,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a54e468f120f3ff47b86758a2bf82f89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GestorCombate
+  panelConfirmar: {fileID: 1771729587}
   panelBotones: {fileID: 1072377313}
   panelFin: {fileID: 1072377312}
+  criaturas: []
 --- !u!4 &677158691
 Transform:
   m_ObjectHideFlags: 0
@@ -531,6 +533,38 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1392380775173515542, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 677158690}
+    - target: {fileID: 1392380775173515542, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: BotonConfirmar
+      objectReference: {fileID: 0}
+    - target: {fileID: 1392380775173515542, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: GestorCombate, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1392380775173515542, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 3053832539005492044, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 677158690}
+    - target: {fileID: 3053832539005492044, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: BotonAtacar
+      objectReference: {fileID: 0}
+    - target: {fileID: 3053832539005492044, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: GestorCombate, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3053832539005492044, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 3489033414265357999, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -610,6 +644,26 @@ PrefabInstance:
     - target: {fileID: 3489033414265357999, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5445595574075730449, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5790930186349148002, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 677158690}
+    - target: {fileID: 5790930186349148002, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: BotonDefender
+      objectReference: {fileID: 0}
+    - target: {fileID: 5790930186349148002, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: GestorCombate, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5790930186349148002, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 7984502705534690488, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
       propertyPath: m_Name
@@ -849,6 +903,11 @@ Transform:
   - {fileID: 196818215}
   m_Father: {fileID: 1962737405}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1771729587 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1253182600652347986, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+  m_PrefabInstance: {fileID: 1072377311}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1962737403
 GameObject:
   m_ObjectHideFlags: 0
@@ -937,11 +996,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ImagenAObjeto
   pares:
   - nombreImagen: Kitty
-    prefab: {fileID: 6096484762617230367, guid: 9a22ac790fe549642ae008f47246bc54, type: 3}
+    prefab: {fileID: 4919195886242779584, guid: 8dd151cb6fc0b944f8cab82cdd31c2bf, type: 3}
   - nombreImagen: Bunny
-    prefab: {fileID: 3289630536919994369, guid: 43ee62a4c1b59e544bd71d2677702f89, type: 3}
+    prefab: {fileID: 3040942739757794489, guid: e35c67eecb839424f8fb67bb60bcaecb, type: 3}
   - nombreImagen: Doggy
-    prefab: {fileID: 5902797449968922724, guid: 3baf69876f635ba409d5bc67fcc9a5c1, type: 3}
+    prefab: {fileID: 6618992943377619217, guid: 7c9f5fd9d68ea2b4db25bd0a92e390d7, type: 3}
+  escalaRelativa: 0.6
+  separacion: 0.02
 --- !u!114 &1962737408
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,29 +1,50 @@
-using System.Collections.Generic;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class GestorCombate : MonoBehaviour
 {
     public static GestorCombate Instance;
 
-    public GameObject panelBotones;   // botones Atacar/Defender del canvas
-    public GameObject panelFin;       // pantalla de victoria/derrota
+    [Header("Paneles del Canvas")]
+    public GameObject panelConfirmar; // "¿Iniciar combate?" + botón Confirmar
+    public GameObject panelBotones;   // Atacar / Defender (solo jugador)
+    public GameObject panelFin;       // victoria / derrota
 
-    List<Criaturas> criaturas = new List<Criaturas>();
+    public List<Criaturas> criaturas = new List<Criaturas>();
+    bool combateIniciado;
     bool jugadorHaElegido;
     string accionJugador;
 
     void Awake() { Instance = this; }
 
+    void Start()
+    {
+        // Todo oculto al empezar
+        panelConfirmar.SetActive(false);
+        panelBotones.SetActive(false);
+        panelFin.SetActive(false);
+    }
+
     public void Registrar(Criaturas c)
     {
-        if (criaturas.Contains(c) || criaturas.Count >= 2) return;
+        if (combateIniciado || criaturas.Contains(c) || criaturas.Count >= 2) return;
 
-        // El primero en registrarse es Jugador, el segundo NPC
+        // La primera en registrarse es Jugador, la segunda NPC
         c.control = criaturas.Count == 0 ? Control.Jugador : Control.NPC;
         criaturas.Add(c);
 
-        if (criaturas.Count == 2) StartCoroutine(BucleCombate());
+        // Con la segunda lista, pedimos confirmación (el combate NO empieza aún)
+        if (criaturas.Count == 2) panelConfirmar.SetActive(true);
+    }
+
+    // Enlazar al botón "Confirmar" del panelConfirmar
+    public void BotonConfirmar()
+    {
+        if (combateIniciado || criaturas.Count < 2) return;
+        combateIniciado = true;
+        panelConfirmar.SetActive(false);
+        StartCoroutine(BucleCombate());
     }
 
     IEnumerator BucleCombate()
@@ -38,7 +59,7 @@ public class GestorCombate : MonoBehaviour
             {
                 panelBotones.SetActive(true);
                 jugadorHaElegido = false;
-                yield return new WaitUntil(() => jugadorHaElegido); // espera al botón
+                yield return new WaitUntil(() => jugadorHaElegido);
                 panelBotones.SetActive(false);
 
                 if (accionJugador == "atacar") actual.Atacar(rival);
@@ -47,7 +68,7 @@ public class GestorCombate : MonoBehaviour
             else
             {
                 yield return new WaitForSeconds(1f);
-                if (Random.value < 0.6f) actual.Atacar(rival);   // aleatorio
+                if (Random.value < 0.6f) actual.Atacar(rival);
                 else actual.Defender();
             }
 
@@ -60,7 +81,6 @@ public class GestorCombate : MonoBehaviour
         Debug.Log(jugadorGana ? "VICTORIA" : "DERROTA");
     }
 
-    // Se enlazan a los botones del Canvas (OnClick)
     public void BotonAtacar() { accionJugador = "atacar"; jugadorHaElegido = true; }
     public void BotonDefender() { accionJugador = "defender"; jugadorHaElegido = true; }
 }
