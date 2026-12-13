@@ -432,7 +432,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &8929900891183886967
 RectTransform:
   m_ObjectHideFlags: 0
@@ -647,7 +647,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &8573152312870104473
 RectTransform:
   m_ObjectHideFlags: 0
@@ -724,7 +724,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &16924698876425337
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1762,7 +1762,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &8742875182746599036
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2838,8 +2838,8 @@ MonoBehaviour:
   m_game: {fileID: 5445595574075730449}
   m_vicyder: {fileID: 1884489562831507139}
   t_vicyder: {fileID: 680358639526722736}
-  b_ataque: {fileID: 130673800363123128}
-  b_defensa: {fileID: 7562440427015843452}
+  b_reinicio: {fileID: 3346821279218568056}
+  b_vueltacamara: {fileID: 2954594520942450445}
 --- !u!1 &9205154549104574864
 GameObject:
   m_ObjectHideFlags: 0
