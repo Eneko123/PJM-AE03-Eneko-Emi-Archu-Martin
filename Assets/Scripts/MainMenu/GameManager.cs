@@ -56,21 +56,56 @@ public class GameManager : MonoBehaviour
         
     }
 
-    public RecordResult CheckAndSaveRecords()
+    void LoadRecords()
     {
-        RecordResult result = new RecordResult();
+        bestOleadaMax = PlayerPrefs.GetInt("Record_Oleada", 0);
+        bestTimerMG1 = PlayerPrefs.GetFloat("Record_TimerMG1", float.MaxValue);
+        bestCorrectQuestinos = PlayerPrefs.GetInt("Record_Questions", 0);
+        bestTimerMG2 = PlayerPrefs.GetFloat("Record_TimerMG2", float.MaxValue);
+        bestEnemysFrequentlyDefeated = PlayerPrefs.GetInt("Record_EnemyDefeated", 0);
+        bestTimerMG3 = PlayerPrefs.GetFloat("Record_TimerMG3", float.MaxValue);
+    }
 
-        if (oleadaMax > bestOleadaMax) { bestOleadaMax = oleadaMax; PlayerPrefs.SetInt("Record_Oleada", oleadaMax); result.newBestOleada = true; }
-        if (timerMG1 > bestTimerMG1) { bestTimerMG1 = timerMG1; PlayerPrefs.SetFloat("Record_TimerMG1", timerMG1); result.newBestTimer1 = true; }
-
-        if (correctQuestinos > bestCorrectQuestinos) { bestCorrectQuestinos = correctQuestinos; PlayerPrefs.SetInt("Record_Questions", correctQuestinos); result.newBestQuestions = true; }
-        if (timerMG2 > bestTimerMG2) { bestTimerMG2 = timerMG2; PlayerPrefs.SetFloat("Record_TimerMG2", timerMG2); result.newBestTimer2 = true; }
-
-        if (enemysFrequentlyDefeated > bestEnemysFrequentlyDefeated) { bestEnemysFrequentlyDefeated = enemysFrequentlyDefeated; PlayerPrefs.SetInt("Record_EnemyDefeated", enemysFrequentlyDefeated); result.newBestEnemysDefeated = true; }
-        if (timerMG3 > bestTimerMG3) { bestTimerMG3 = timerMG3; PlayerPrefs.SetFloat("Record_TimerMG3", timerMG3); result.newBestTimer3 = true; }
-
+    // Llamar al pulsar "Salir" (o al terminar la partida) en cada minijuego
+    public void FinishMinigame(int minigame)
+    {
+        float score, time;
+        switch (minigame)
+        {
+            case 1:
+                score = oleadaMax; time = timerMG1;
+                if (RankingService.IsBetter(score, time, bestOleadaMax, bestTimerMG1))
+                {
+                    bestOleadaMax = oleadaMax; bestTimerMG1 = timerMG1;
+                    PlayerPrefs.SetInt("Record_Oleada", oleadaMax);
+                    PlayerPrefs.SetFloat("Record_TimerMG1", timerMG1);
+                }
+                break;
+            case 2:
+                score = correctQuestinos; time = timerMG2;
+                if (RankingService.IsBetter(score, time, bestCorrectQuestinos, bestTimerMG2))
+                {
+                    bestCorrectQuestinos = correctQuestinos; bestTimerMG2 = timerMG2;
+                    PlayerPrefs.SetInt("Record_Questions", correctQuestinos);
+                    PlayerPrefs.SetFloat("Record_TimerMG2", timerMG2);
+                }
+                break;
+            case 3:
+                score = enemysFrequentlyDefeated; time = timerMG3;
+                if (RankingService.IsBetter(score, time, bestEnemysFrequentlyDefeated, bestTimerMG3))
+                {
+                    bestEnemysFrequentlyDefeated = enemysFrequentlyDefeated; bestTimerMG3 = timerMG3;
+                    PlayerPrefs.SetInt("Record_EnemyDefeated", enemysFrequentlyDefeated);
+                    PlayerPrefs.SetFloat("Record_TimerMG3", timerMG3);
+                }
+                break;
+            default: return;
+        }
         PlayerPrefs.Save();
-        return result;
+
+        // Se envía la partida actual; el servidor/provider decide si mejora el récord
+        RankingService.Provider.SubmitScore(minigame,
+            new RankingEntry { playerName = "Tú", score = score, time = time });
     }
 
     public void ChangeScene(string esceneName)
@@ -95,15 +130,5 @@ public class GameManager : MonoBehaviour
         public bool newBestTimer2;
         public bool newBestEnemysDefeated;
         public bool newBestTimer3;
-    }
-
-    void LoadRecords()
-    {
-        bestOleadaMax = PlayerPrefs.GetInt("Record_Oleada", 0);
-        bestTimerMG1 = PlayerPrefs.GetFloat("Record_TimerMG1", 0f);
-        bestCorrectQuestinos = PlayerPrefs.GetInt("Record_Questions", 0);
-        bestTimerMG2 = PlayerPrefs.GetFloat("Record_TimerMG2", 0f);
-        bestEnemysFrequentlyDefeated = PlayerPrefs.GetInt("Record_EnemyDefeated", 0);
-        bestTimerMG3 = PlayerPrefs.GetFloat("Record_TimerMG3", 0f);
     }
 }

@@ -5,10 +5,11 @@ public struct RankingEntry
 {
     public string playerName;
     public float score;
+    public float time;
 }
 
 public interface IRankingProvider
 {
-    // minigame: 1, 2 o 3
-    void GetRanking(int minigame, Action<List<RankingEntry>> onDone);
+    void SubmitScore(int minigame, RankingEntry entry);
+    void GetRanking(int minigame, System.Action<List<RankingEntry>> onDone);
 }

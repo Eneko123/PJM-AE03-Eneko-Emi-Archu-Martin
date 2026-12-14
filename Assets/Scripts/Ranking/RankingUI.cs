@@ -35,11 +35,13 @@ public class RankingUI : MonoBehaviour
     {
         foreach (Transform child in rowsContainer) Destroy(child.gameObject);
 
-        entries.Sort((a, b) => b.score.CompareTo(a.score)); // mayor puntuación primero
+        entries.Sort((a, b) =>
+            RankingService.IsBetter(a.score, a.time, b.score, b.time) ? -1 :
+            RankingService.IsBetter(b.score, b.time, a.score, a.time) ? 1 : 0);
         for (int i = 0; i < entries.Count; i++)
         {
             var row = Instantiate(rowPrefab, rowsContainer);
-            row.Set(i + 1, entries[i].playerName, entries[i].score);
+            row.Set(i + 1, entries[i].playerName, entries[i].score, entries[i].time);
         }
     }
 }
