@@ -67,34 +67,33 @@ public class GameManager : MonoBehaviour
     }
 
     // Llamar al pulsar "Salir" (o al terminar la partida) en cada minijuego
-    public void FinishMinigame(int minigame)
+    public void FinishMinigame(int minigame, int score, float time)
     {
-        float score, time;
         switch (minigame)
         {
             case 1:
-                score = oleadaMax; time = timerMG1;
+                oleadaMax = score; timerMG1 = time;
                 if (RankingService.IsBetter(score, time, bestOleadaMax, bestTimerMG1))
                 {
-                    bestOleadaMax = oleadaMax; bestTimerMG1 = timerMG1;
+                    oleadaMax = bestOleadaMax; timerMG1 = bestTimerMG1;
                     PlayerPrefs.SetInt("Record_Oleada", oleadaMax);
                     PlayerPrefs.SetFloat("Record_TimerMG1", timerMG1);
                 }
                 break;
             case 2:
-                score = correctQuestinos; time = timerMG2;
+                correctQuestinos = score; timerMG2 = time;
                 if (RankingService.IsBetter(score, time, bestCorrectQuestinos, bestTimerMG2))
                 {
-                    bestCorrectQuestinos = correctQuestinos; bestTimerMG2 = timerMG2;
+                    correctQuestinos = bestCorrectQuestinos; timerMG2 = bestTimerMG2;
                     PlayerPrefs.SetInt("Record_Questions", correctQuestinos);
                     PlayerPrefs.SetFloat("Record_TimerMG2", timerMG2);
                 }
                 break;
             case 3:
-                score = enemysFrequentlyDefeated; time = timerMG3;
+                enemysFrequentlyDefeated = score; timerMG3 = time;
                 if (RankingService.IsBetter(score, time, bestEnemysFrequentlyDefeated, bestTimerMG3))
                 {
-                    bestEnemysFrequentlyDefeated = enemysFrequentlyDefeated; bestTimerMG3 = timerMG3;
+                    enemysFrequentlyDefeated = bestEnemysFrequentlyDefeated; timerMG3 = bestTimerMG3;
                     PlayerPrefs.SetInt("Record_EnemyDefeated", enemysFrequentlyDefeated);
                     PlayerPrefs.SetFloat("Record_TimerMG3", timerMG3);
                 }
