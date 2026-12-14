@@ -3,7 +3,7 @@ using UnityEngine;
 public class Globo : MonoBehaviour
 {
     public float speed = 10;
-    public Vector2 direccion = new Vector2(-1, 0.3f);
+    private Vector2 direccion = new Vector2(-0.1f, 0.3f);
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -20,11 +20,12 @@ public class Globo : MonoBehaviour
         if (collision.gameObject.CompareTag("PERDER"))
         {
             //perder
+            Debug.Log("GAME OVER");
+
         }
         if (collision.gameObject.CompareTag("AGUJA"))
         {
-            //perder
-            Debug.Log("GAMEOVER");
+            Debug.Log("Glovo PUM");
             Destroy(collision.gameObject);
             Destroy(this.gameObject);
         }
