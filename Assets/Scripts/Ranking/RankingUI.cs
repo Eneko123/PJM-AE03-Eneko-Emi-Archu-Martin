@@ -8,14 +8,14 @@ public class RankingUI : MonoBehaviour
     [Header("UI")]
     public Button btnMG1, btnMG2, btnMG3, btnBack;
     public TMP_Text titleText;
-    public Transform rowsContainer;   // con Vertical Layout Group
-    public RankingRow rowPrefab;      // prefab con 3 TMP_Text: posición, nombre, puntuación
+    public Transform rowsContainer;   
+    public RankingRow rowPrefab;      // prefab con 4 TMP_Text: posición, nombre, puntuación y tiempo
 
     IRankingProvider provider;
 
     void Start()
     {
-        provider = new LocalRankingProvider(); // luego: new FirebaseRankingProvider()
+        provider = new LocalRankingProvider();
 
         btnMG1.onClick.AddListener(() => Show(1));
         btnMG2.onClick.AddListener(() => Show(2));
@@ -42,6 +42,7 @@ public class RankingUI : MonoBehaviour
         {
             var row = Instantiate(rowPrefab, rowsContainer);
             row.Set(i + 1, entries[i].playerName, entries[i].score, entries[i].time);
+            Debug.Log(entries[i].time);
         }
     }
 }

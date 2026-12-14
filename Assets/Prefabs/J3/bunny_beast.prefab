@@ -280,8 +280,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Criaturas
   nombre: Bunny
-  vidaMax: 100
-  ataque: 20
+  vidaMax: 70
+  ataque: 50
   defensa: 10
   vida: 100
   defendiendo: 0

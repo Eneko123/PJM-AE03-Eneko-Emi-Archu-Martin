@@ -1,18 +1,23 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class MenuEscenas : MonoBehaviour
+public class MainMenuUI : MonoBehaviour
 {
-    public GirarPantalla girarPantalla;
-    public Button boton1, boton2, boton3, boton4;
-    public int escena1 = 1, escena2 = 2, escena3 = 3, escena4 = 4;
+    public Button MG1, MG2, MG3, rankig, exit;
+
+    private GameManager gm;
+
+    private void Awake()
+    {
+        gm = GameManager.instance;
+    }
 
     void Start()
     {
-        boton1.onClick.AddListener(() => SceneManager.LoadScene(escena1));
-        boton2.onClick.AddListener(() => SceneManager.LoadScene(escena2));
-        boton3.onClick.AddListener(() => SceneManager.LoadScene(escena3));
-        boton4.onClick.AddListener(() => SceneManager.LoadScene(escena4));
+        MG1.onClick.AddListener(() => gm.ChangeScene("J1"));
+        MG2.onClick.AddListener(() => gm.ChangeScene("J2"));
+        MG3.onClick.AddListener(() => gm.ChangeScene("J3"));
+        rankig.onClick.AddListener(() => gm.ChangeScene("Ranking"));
+        exit.onClick.AddListener(gm.Quit);
     }
 }

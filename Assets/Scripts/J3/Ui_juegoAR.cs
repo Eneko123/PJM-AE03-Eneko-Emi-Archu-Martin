@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using TMPro.EditorUtilities;
+using System.Collections;
 
 public class CanvasJuegoAR : MonoBehaviour
 {
@@ -16,12 +17,69 @@ public class CanvasJuegoAR : MonoBehaviour
     [Header("Objetos del menu")]
     [SerializeField] TMP_Text t_vicyder;
     [SerializeField] TMP_Text t_mensaje;
+    public bool aplicacionEnSegundoPlano;
+    public bool vicder;
+    int nummensaje;
 
     void Start() {  AbrirMI(); }
 
-    public void ActualizarMensaje() { }
-    public void ActualizarVicyDer() { }
-    public void ReinicioyLimpieza() { }
+    public void ActualizarMensajeAdvertencia() 
+    {
+        switch(nummensaje)
+        {
+            case 0:
+                t_mensaje.text = "Has quitado la imagen de una de las bestias.";
+                break;
+            case 1:
+                t_mensaje.text = "Has dejado el juego en segundo plano vuelve.";
+                break;
+            case 2:
+                t_mensaje.text = "Hay demasiadas bestias, por favor quita una de ella para empezar el comabte.";
+                break;
+            case 3:
+                t_mensaje.text = "";
+                break;
+        }
+    }
+    public void ActualizarVicyDer() 
+    {
+        if (vicder) { t_vicyder.text = "¡¡Has Ganado, vuelve a luchar con tu bestia favorita!!"; }
+        else t_vicyder.text = "¡¡Has Perdido, vuelve a intentarlo con otra bestia o otra partida!!";
+    }
+    public IEnumerator ReinicioyLimpieza() 
+    { 
+    
+
+        yield return new WaitForSeconds(5f);
+    }
+
+    //interfaz
+#if UNITY_STANDALONE
+    private void OnApplicationFocus(bool tieneFoco)
+    {
+        if (!tieneFoco)
+        {
+            aplicacionEnSegundoPlano = true;
+            nummensaje = 1;
+            AbrirMP();
+        }
+        else
+        {
+            aplicacionEnSegundoPlano = false;
+        }
+    }
+#elif UNITY_ANDROID
+    private void OnApplicationPause(bool pausada)
+    {
+        aplicacionEnSegundoPlano = pausada;
+
+        if (pausada)
+        {
+            AbrirMP();
+        }
+        else { return; }
+    }
+#endif
 
 
     /// <summary>
@@ -36,6 +94,8 @@ public class CanvasJuegoAR : MonoBehaviour
         m_game.SetActive(false);
         m_pausa.SetActive(false);
         m_vicyder.SetActive(false);
+
+        Time.timeScale = 0f;
     }
 
     public void AbrirMC()
@@ -46,6 +106,8 @@ public class CanvasJuegoAR : MonoBehaviour
         m_game.SetActive(false);
         m_pausa.SetActive(false);
         m_vicyder.SetActive(false);
+
+        Time.timeScale = 1f;
     }
     public void AbrirMA()
     {
@@ -64,6 +126,8 @@ public class CanvasJuegoAR : MonoBehaviour
         m_game.SetActive(true);
         m_pausa.SetActive(false);
         m_vicyder.SetActive(false);
+
+        Time.timeScale = 1f;
     }
     public void AbrirMP()
     {
@@ -73,6 +137,10 @@ public class CanvasJuegoAR : MonoBehaviour
         m_game.SetActive(false);
         m_pausa.SetActive(true);
         m_vicyder.SetActive(false);
+
+        Time.timeScale = 0f;
+
+        ActualizarMensajeAdvertencia();
     }
     public void AbrirMV()
     {
@@ -82,5 +150,7 @@ public class CanvasJuegoAR : MonoBehaviour
         m_game.SetActive(false);
         m_pausa.SetActive(false);
         m_vicyder.SetActive(true);
+
+        ActualizarVicyDer();
     }
 }

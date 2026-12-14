@@ -427,7 +427,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a54e468f120f3ff47b86758a2bf82f89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GestorCombate
-  uijuegogeneral: {fileID: 0}
+  uijuegogeneral: {fileID: 1474585726}
   criaturas: []
 --- !u!4 &677158691
 Transform:
@@ -583,6 +583,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 1884489562831507139, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3053832539005492044, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -715,6 +719,14 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 7094229531038675987, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+      propertyPath: m_pausa
+      value: 
+      objectReference: {fileID: 1072377313}
+    - target: {fileID: 7094229531038675987, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+      propertyPath: t_mensaje
+      value: 
+      objectReference: {fileID: 1072377312}
     - target: {fileID: 7489205639316419311, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -740,6 +752,22 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+--- !u!114 &1072377312 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6780167511523294238, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+  m_PrefabInstance: {fileID: 1072377311}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!1 &1072377313 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1923682884081504099, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+  m_PrefabInstance: {fileID: 1072377311}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1121922789
 GameObject:
   m_ObjectHideFlags: 0
@@ -1057,11 +1085,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ImagenAObjeto
   pares:
-  - nombreImagen: Kitty
+  - nombreImagen: Pulpo
     prefab: {fileID: 4919195886242779584, guid: 8dd151cb6fc0b944f8cab82cdd31c2bf, type: 3}
-  - nombreImagen: Bunny
+  - nombreImagen: Pajaro
     prefab: {fileID: 3040942739757794489, guid: e35c67eecb839424f8fb67bb60bcaecb, type: 3}
-  - nombreImagen: Doggy
+  - nombreImagen: Dragon
     prefab: {fileID: 6618992943377619217, guid: 7c9f5fd9d68ea2b4db25bd0a92e390d7, type: 3}
   escalaRelativa: 0.6
   separacion: 0.02
