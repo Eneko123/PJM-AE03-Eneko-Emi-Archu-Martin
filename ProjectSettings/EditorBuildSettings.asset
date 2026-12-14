@@ -9,14 +9,17 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: 730cd1bf8a5f9ab42b1026dffb84fe52
   - enabled: 1
-    path: Assets/Scenes/MiniGame1Base.unity
+    path: Assets/Scenes/J1.unity
     guid: 10408bebea8fc1445945dafcfc3bc756
   - enabled: 1
-    path: Assets/Scenes/MiniGame2GPS.unity
+    path: Assets/Scenes/J2.unity
     guid: 2ec5fd6c5dc79194dbe716cee35a260e
   - enabled: 1
-    path: Assets/Scenes/MiniGame3AR.unity
+    path: Assets/Scenes/J3.unity
     guid: 9e1190314130cb541af4fd8eb8d84d77
+  - enabled: 1
+    path: Assets/Scenes/Ranking.unity
+    guid: 700ae6a87b0159941872945224a33dc6
   m_configObjects:
     UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: a20b94dec86079944bf904eb7dd88dca, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

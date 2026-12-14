@@ -10,6 +10,6 @@ public class RankingRow : MonoBehaviour
         posText.text = pos.ToString();
         nameText.text = playerName;
         scoreText.text = score.ToString("0.##");
-        timeText.text = time.ToString("00:00.00");
+        timeText.text = time.ToString("");
     }
 }
