@@ -225,6 +225,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BarraVida
   criatura: {fileID: 5024365326792377879}
   relleno: {fileID: 817643235897048307}
+  colorJugador: {r: 0, g: 1, b: 0, a: 1}
+  colorNPC: {r: 1, g: 0.6470588, b: 0, a: 1}
 --- !u!1 &5062680984764507013
 GameObject:
   m_ObjectHideFlags: 0
