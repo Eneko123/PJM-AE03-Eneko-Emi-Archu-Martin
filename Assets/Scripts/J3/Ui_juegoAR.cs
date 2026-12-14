@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using TMPro.EditorUtilities;
+using System.Collections;
 
 public class CanvasJuegoAR : MonoBehaviour
 {
@@ -27,13 +28,13 @@ public class CanvasJuegoAR : MonoBehaviour
         switch(nummensaje)
         {
             case 0:
-                t_mensaje.text = "Has quitado la imagen de una de las bestias";
+                t_mensaje.text = "Has quitado la imagen de una de las bestias.";
                 break;
             case 1:
-                t_mensaje.text = "Has dejado el juego en segundo plano vuelve";
+                t_mensaje.text = "Has dejado el juego en segundo plano vuelve.";
                 break;
             case 2:
-                t_mensaje.text = "";
+                t_mensaje.text = "Hay demasiadas bestias, por favor quita una de ella para empezar el comabte.";
                 break;
             case 3:
                 t_mensaje.text = "";
@@ -45,8 +46,12 @@ public class CanvasJuegoAR : MonoBehaviour
         if (vicder) { t_vicyder.text = "¡¡Has Ganado, vuelve a luchar con tu bestia favorita!!"; }
         else t_vicyder.text = "¡¡Has Perdido, vuelve a intentarlo con otra bestia o otra partida!!";
     }
-    public void ReinicioyLimpieza() { }
+    public IEnumerator ReinicioyLimpieza() 
+    { 
+    
 
+        yield return new WaitForSeconds(5f);
+    }
 
     //interfaz
 #if UNITY_STANDALONE

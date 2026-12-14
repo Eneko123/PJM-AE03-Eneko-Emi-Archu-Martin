@@ -1085,11 +1085,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ImagenAObjeto
   pares:
-  - nombreImagen: Kitty
+  - nombreImagen: Pulpo
     prefab: {fileID: 4919195886242779584, guid: 8dd151cb6fc0b944f8cab82cdd31c2bf, type: 3}
-  - nombreImagen: Bunny
+  - nombreImagen: Pajaro
     prefab: {fileID: 3040942739757794489, guid: e35c67eecb839424f8fb67bb60bcaecb, type: 3}
-  - nombreImagen: Doggy
+  - nombreImagen: Dragon
     prefab: {fileID: 6618992943377619217, guid: 7c9f5fd9d68ea2b4db25bd0a92e390d7, type: 3}
   escalaRelativa: 0.6
   separacion: 0.02
