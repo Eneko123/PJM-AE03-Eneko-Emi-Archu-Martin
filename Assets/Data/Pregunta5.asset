@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e150d8f72835aa4794902f03e201469, type: 3}
   m_Name: Pregunta5
   m_EditorClassIdentifier: Assembly-CSharp::PreguntasData
-  enunciado: 2
+  enunciado: "\xBFCu\xE1ntos huesos tiene el ser humano adulto?"
   opciones:
-  - 2
+  - 158
+  - 520
+  - 206
   - 
   - 
-  - 
-  - 
-  indiceCorrecta: 0
+  indiceCorrecta: 2

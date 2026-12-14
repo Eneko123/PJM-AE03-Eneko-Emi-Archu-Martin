@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e150d8f72835aa4794902f03e201469, type: 3}
   m_Name: Pregunta13
   m_EditorClassIdentifier: Assembly-CSharp::PreguntasData
-  enunciado: 9
+  enunciado: "\xBFQu\xE9 es mayor?"
   opciones:
-  - 9
-  - 
-  - 
+  - 100
+  - -99
+  - -182
   - 
   - 
   indiceCorrecta: 0

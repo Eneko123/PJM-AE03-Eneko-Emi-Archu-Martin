@@ -26,17 +26,36 @@ public class GPSManager : MonoBehaviour
 #if UNITY_EDITOR
         if (simularEnEditor) { listo = true; yield break; }
 #endif
+        while (!listo)
+        {
 #if UNITY_ANDROID
-        if (!Permission.HasUserAuthorizedPermission(Permission.FineLocation))
-            Permission.RequestUserPermission(Permission.FineLocation);
-        yield return new WaitForSeconds(1f);
+            // 1. Esperar al permiso
+            if (!Permission.HasUserAuthorizedPermission(Permission.FineLocation))
+            {
+                Permission.RequestUserPermission(Permission.FineLocation);
+                while (!Permission.HasUserAuthorizedPermission(Permission.FineLocation))
+                    yield return new WaitForSeconds(0.5f);
+            }
 #endif
-        if (!Input.location.isEnabledByUser) { Debug.LogError("GPS desactivado"); yield break; }
-        Input.location.Start(1f, 1f);
-        int espera = 20;
-        while (Input.location.status == LocationServiceStatus.Initializing && espera-- > 0)
-            yield return new WaitForSeconds(1f);
-        listo = Input.location.status == LocationServiceStatus.Running;
+            // 2. Esperar a que la ubicación del móvil esté encendida
+            while (!Input.location.isEnabledByUser)
+                yield return new WaitForSeconds(1f);
+
+            // 3. Arrancar el GPS
+            Input.location.Start(1f, 1f);
+            int espera = 20;
+            while (Input.location.status == LocationServiceStatus.Initializing && espera-- > 0)
+                yield return new WaitForSeconds(1f);
+
+            listo = Input.location.status == LocationServiceStatus.Running;
+
+            // 4. Si falló, parar y volver a intentarlo
+            if (!listo)
+            {
+                Input.location.Stop();
+                yield return new WaitForSeconds(2f);
+            }
+        }
     }
 
     void Update()

@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e150d8f72835aa4794902f03e201469, type: 3}
   m_Name: Pregunta4
   m_EditorClassIdentifier: Assembly-CSharp::PreguntasData
-  enunciado: 1
+  enunciado: "\xBFCu\xE1nto es 10 + 10 - 9 x 5?"
   opciones:
-  - 1
+  - 45
+  - -25
+  - 25
   - 
   - 
-  - 
-  - 
-  indiceCorrecta: 0
+  indiceCorrecta: 1

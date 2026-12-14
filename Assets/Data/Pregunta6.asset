@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e150d8f72835aa4794902f03e201469, type: 3}
   m_Name: Pregunta6
   m_EditorClassIdentifier: Assembly-CSharp::PreguntasData
-  enunciado: 3
+  enunciado: "\xBFCu\xE1l es el animal mas grande del mundo?"
   opciones:
-  - 3
-  - 
-  - 
+  - Ballena azul
+  - Vaca marina
+  - Orca
   - 
   - 
   indiceCorrecta: 0

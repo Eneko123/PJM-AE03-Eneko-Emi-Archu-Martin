@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e150d8f72835aa4794902f03e201469, type: 3}
   m_Name: Pregunta12
   m_EditorClassIdentifier: Assembly-CSharp::PreguntasData
-  enunciado: 1
+  enunciado: "\xBFQu\xE9 oraci\xF3n esta escrita en catal\xE1n?"
   opciones:
-  - 1
+  - Je m'appelle Dominique
+  - "Vaig viure 1 any en Matar\xF3"
+  - "N\xE3o falo angles"
   - 
   - 
-  - 
-  - 
-  indiceCorrecta: 0
+  indiceCorrecta: 1

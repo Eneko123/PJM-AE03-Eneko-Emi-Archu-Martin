@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e150d8f72835aa4794902f03e201469, type: 3}
   m_Name: Pregunta9
   m_EditorClassIdentifier: Assembly-CSharp::PreguntasData
-  enunciado: 6
+  enunciado: "Sinonimo de analog\xEDa."
   opciones:
-  - 6
-  - 
-  - 
+  - "Correlaci\xF3n"
+  - Acercamiento
+  - Iguales
   - 
   - 
   indiceCorrecta: 0

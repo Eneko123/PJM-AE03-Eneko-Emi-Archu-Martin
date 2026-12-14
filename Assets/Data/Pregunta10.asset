@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e150d8f72835aa4794902f03e201469, type: 3}
   m_Name: Pregunta10
   m_EditorClassIdentifier: Assembly-CSharp::PreguntasData
-  enunciado: 7
+  enunciado: "\xBFCu\xE1l fue el GOTY del 2025?"
   opciones:
-  - 7
+  - SilkSong
+  - Expedition 33
+  - Baldurs Gate 3
   - 
   - 
-  - 
-  - 
-  indiceCorrecta: 0
+  indiceCorrecta: 1

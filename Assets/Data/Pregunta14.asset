@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e150d8f72835aa4794902f03e201469, type: 3}
   m_Name: Pregunta14
   m_EditorClassIdentifier: Assembly-CSharp::PreguntasData
-  enunciado: 5
+  enunciado: "\xBFEn qu\xE9 a\xF1o acabo la segunda guerra mundial?"
   opciones:
-  - 5
+  - 1952
+  - 1945
+  - 1985
   - 
   - 
-  - 
-  - 
-  indiceCorrecta: 0
+  indiceCorrecta: 1

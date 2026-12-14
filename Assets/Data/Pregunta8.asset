@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e150d8f72835aa4794902f03e201469, type: 3}
   m_Name: Pregunta8
   m_EditorClassIdentifier: Assembly-CSharp::PreguntasData
-  enunciado: 5
+  enunciado: "Signo qu\xEDmico del agua."
   opciones:
-  - 5
-  - 
-  - 
+  - H2O
+  - AU
+  - 2O
   - 
   - 
   indiceCorrecta: 0

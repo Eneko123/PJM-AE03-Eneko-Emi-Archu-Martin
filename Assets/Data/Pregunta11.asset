@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e150d8f72835aa4794902f03e201469, type: 3}
   m_Name: Pregunta11
   m_EditorClassIdentifier: Assembly-CSharp::PreguntasData
-  enunciado: 4
+  enunciado: "Capital de Espa\xF1a."
   opciones:
-  - 4
+  - Barcelona
+  - Menorca
+  - Madrid
   - 
   - 
-  - 
-  - 
-  indiceCorrecta: 0
+  indiceCorrecta: 2

@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e150d8f72835aa4794902f03e201469, type: 3}
   m_Name: Pregunta7
   m_EditorClassIdentifier: Assembly-CSharp::PreguntasData
-  enunciado: 4
+  enunciado: "\xBFD\xF3nde naci\xF3 Gabriel Garcia Marquez?"
   opciones:
-  - 4
+  - "Espa\xF1a"
+  - Peru
+  - Colombia
   - 
   - 
-  - 
-  - 
-  indiceCorrecta: 0
+  indiceCorrecta: 2
