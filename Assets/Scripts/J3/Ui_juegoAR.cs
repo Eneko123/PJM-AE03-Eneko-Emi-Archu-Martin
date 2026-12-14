@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using TMPro.EditorUtilities;
 using System.Collections;
+using System.Collections.Generic;
 
 public class CanvasJuegoAR : MonoBehaviour
 {
@@ -75,6 +75,7 @@ public class CanvasJuegoAR : MonoBehaviour
 
         if (pausada)
         {
+            nummensaje = 1;
             AbrirMP();
         }
         else { return; }
