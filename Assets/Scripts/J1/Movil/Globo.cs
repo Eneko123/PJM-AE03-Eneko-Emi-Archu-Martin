@@ -20,11 +20,12 @@ public class Globo : MonoBehaviour
         if (collision.gameObject.CompareTag("PERDER"))
         {
             //perder
+            Debug.Log("GAME OVER");
+
         }
         if (collision.gameObject.CompareTag("AGUJA"))
         {
-            //perder
-            Debug.Log("GAMEOVER");
+            Debug.Log("Glovo PUM");
             Destroy(collision.gameObject);
             Destroy(this.gameObject);
         }
