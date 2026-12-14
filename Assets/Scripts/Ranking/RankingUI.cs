@@ -42,6 +42,7 @@ public class RankingUI : MonoBehaviour
         {
             var row = Instantiate(rowPrefab, rowsContainer);
             row.Set(i + 1, entries[i].playerName, entries[i].score, entries[i].time);
+            Debug.Log(entries[i].time);
         }
     }
 }

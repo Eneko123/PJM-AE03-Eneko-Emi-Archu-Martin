@@ -59,11 +59,11 @@ public class GameManager : MonoBehaviour
     void LoadRecords()
     {
         bestOleadaMax = PlayerPrefs.GetInt("Record_Oleada", 0);
-        bestTimerMG1 = PlayerPrefs.GetFloat("Record_TimerMG1", float.MaxValue);
+        bestTimerMG1 = PlayerPrefs.GetFloat("Record_TimerMG1", 0);
         bestCorrectQuestinos = PlayerPrefs.GetInt("Record_Questions", 0);
-        bestTimerMG2 = PlayerPrefs.GetFloat("Record_TimerMG2", float.MaxValue);
+        bestTimerMG2 = PlayerPrefs.GetFloat("Record_TimerMG2", 0);
         bestEnemysFrequentlyDefeated = PlayerPrefs.GetInt("Record_EnemyDefeated", 0);
-        bestTimerMG3 = PlayerPrefs.GetFloat("Record_TimerMG3", float.MaxValue);
+        bestTimerMG3 = PlayerPrefs.GetFloat("Record_TimerMG3", 0);
     }
 
     // Llamar al pulsar "Salir" (o al terminar la partida) en cada minijuego
