@@ -3,7 +3,7 @@ using UnityEngine;
 public class Globo : MonoBehaviour
 {
     public float speed = 10;
-    public Vector2 direccion = new Vector2(-1, 0.3f);
+    private Vector2 direccion = new Vector2(-0.1f, 0.3f);
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

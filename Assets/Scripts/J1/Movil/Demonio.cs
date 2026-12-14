@@ -5,7 +5,7 @@ public class Demonio : MonoBehaviour
     public float speed = 10;
     public Vector2 direccion;
     public Player player;
-    public GameManager gameManager;
+    public GameManager gm;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
