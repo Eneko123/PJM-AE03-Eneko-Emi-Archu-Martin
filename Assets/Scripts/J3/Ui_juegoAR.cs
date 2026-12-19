@@ -60,7 +60,7 @@ public class CanvasJuegoAR : MonoBehaviour
     public IEnumerator ReinicioyLimpieza() 
     {
         b_reiniciogame.interactable = false;
-        yield return new WaitForSecondsRealtime(5f);
+        yield return new WaitForSecondsRealtime(3f);
         ImagenAObjeto.Instance.Desbloquear();
         b_reiniciogame.interactable = true;
     }
@@ -121,6 +121,7 @@ public class CanvasJuegoAR : MonoBehaviour
         m_vicyder.SetActive(false);
 
         //Time.timeScale = 1f;
+        combate = false;
     }
     public void AbrirMA()
     {
@@ -140,6 +141,7 @@ public class CanvasJuegoAR : MonoBehaviour
         m_pausa.SetActive(false);
         m_vicyder.SetActive(false);
 
+        combate = true;
         Time.timeScale = 1f;
     }
     public void AbrirMP()
@@ -151,8 +153,7 @@ public class CanvasJuegoAR : MonoBehaviour
         m_pausa.SetActive(true);
         m_vicyder.SetActive(false);
 
-        Time.timeScale = 0f;
-
+        //Time.timeScale = 0f;
         ActualizarMensajeAdvertencia();
     }
     public void AbrirMV()

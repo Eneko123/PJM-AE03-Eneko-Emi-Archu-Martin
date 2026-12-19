@@ -118,8 +118,12 @@ public class ImagenAObjeto : MonoBehaviour
         }
         if (visibles < cartasescena)
         {
-            GestorCombate.Instance.uijuegogeneral.nummensaje = 0;
-            GestorCombate.Instance.uijuegogeneral.AbrirMP();
+            if (!GestorCombate.Instance.uijuegogeneral.combate) return;
+            else
+            {
+                GestorCombate.Instance.uijuegogeneral.nummensaje = 0;
+                GestorCombate.Instance.uijuegogeneral.AbrirMP();
+            }
         }
 
         cartasescena = visibles;
