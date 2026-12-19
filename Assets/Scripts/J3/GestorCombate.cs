@@ -7,7 +7,7 @@ public class GestorCombate : MonoBehaviour
     public static GestorCombate Instance;
 
     [Header("Paneles del Canvas")]
-    [SerializeField] CanvasJuegoAR uijuegogeneral;  
+    public CanvasJuegoAR uijuegogeneral;  
 
     public List<Criaturas> criaturas = new List<Criaturas>();
     bool combateIniciado;
@@ -67,7 +67,7 @@ public class GestorCombate : MonoBehaviour
         }
 
         bool jugadorGana = criaturas.Find(c => c.control == Control.Jugador).EstaViva();
-        jugadorGana = uijuegogeneral.vicder;
+        uijuegogeneral.vicder = jugadorGana;
         uijuegogeneral.AbrirMV();
         Debug.Log(jugadorGana ? "VICTORIA" : "DERROTA");
     }

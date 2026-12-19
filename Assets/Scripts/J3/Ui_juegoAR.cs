@@ -22,7 +22,7 @@ public class CanvasJuegoAR : MonoBehaviour
     public bool aplicacionEnSegundoPlano;
     public bool combate;
     public bool vicder;
-    int nummensaje;
+    public int nummensaje;
 
     void Start() {  AbrirMI(); }
 
@@ -37,7 +37,7 @@ public class CanvasJuegoAR : MonoBehaviour
                 t_mensaje.text = "Has dejado el juego en segundo plano vuelve.";
                 break;
             case 2:
-                t_mensaje.text = "Hay demasiadas bestias, por favor quita una de ella para empezar el comabte.";
+                t_mensaje.text = "Hay demasiadas bestias, por favor quita una de ella para empezar el combate.";
                 break;
             case 3:
                 t_mensaje.text = "Vuelve a enfocar los Qr o cambia los Qr";

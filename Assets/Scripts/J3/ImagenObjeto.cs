@@ -26,6 +26,7 @@ public class ImagenAObjeto : MonoBehaviour
 
     public static ImagenAObjeto Instance;
     bool bloqueado;
+    int cartasescena;
     HashSet<string> imagenesBloqueadas = new HashSet<string>();
 
     void Awake()
@@ -53,6 +54,7 @@ public class ImagenAObjeto : MonoBehaviour
     {
         foreach (var imagen in args.added) Actualizar(imagen);
         foreach (var imagen in args.updated) Actualizar(imagen);
+        ComprobarCartas();
     }
 
     void Actualizar(ARTrackedImage imagen)
@@ -98,5 +100,28 @@ public class ImagenAObjeto : MonoBehaviour
         Bounds b = rends[0].bounds;
         foreach (var r in rends) b.Encapsulate(r.bounds);
         return b.extents.magnitude;
+    }
+
+    void ComprobarCartas()
+    {
+        if (bloqueado) return;
+
+        int visibles = 0;
+        foreach (var o in instancias.Values)
+            if (o != null && o.activeSelf) visibles++;
+
+        if (visibles > 2)
+        {
+
+            GestorCombate.Instance.uijuegogeneral.nummensaje = 2;
+            GestorCombate.Instance.uijuegogeneral.AbrirMP(); 
+        }
+        if (visibles < cartasescena)
+        {
+            GestorCombate.Instance.uijuegogeneral.nummensaje = 0;
+            GestorCombate.Instance.uijuegogeneral.AbrirMP();
+        }
+
+        cartasescena = visibles;
     }
 }
