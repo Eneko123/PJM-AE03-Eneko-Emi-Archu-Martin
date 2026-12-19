@@ -86,11 +86,8 @@ public class GameManagerGPS : MonoBehaviour
     void TerminarPartida()
     {
         jugando = false;
-        var entrada = RankingGPS.Añadir(nombreJugador, PuntosTotales(), tiempo);
-        int pos = RankingGPS.Posicion(entrada);
-        pantallaFinal.Mostrar(entrada, pos);
-        Debug.Log($"Fin: {entrada.nombre} {entrada.puntos} puntos en {entrada.tiempo}s. Posición {pos}");
-        // Paso siguiente: mostrar esto en la pantalla final
+        // Aquí el ranking del menú recogerá: nombreJugador, PuntosTotales(), tiempo
+        pantallaFinal.Mostrar(nombreJugador, PuntosTotales(), tiempo);
     }
 
     public PreguntasData PreguntaActual(int sitio)

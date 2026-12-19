@@ -27,21 +27,8 @@ public class PantallaInicio : MonoBehaviour
 
     void ComprobarNombre(string nombre)
     {
-        if (string.IsNullOrWhiteSpace(nombre))
-        {
-            nombreValido = false;
-            textoAviso.text = "";
-        }
-        else if (!RankingGPS.NombreDisponible(nombre))
-        {
-            nombreValido = false;
-            textoAviso.text = "Ese nombre ya está en el ranking";
-        }
-        else
-        {
-            nombreValido = true;
-            textoAviso.text = "";
-        }
+        nombreValido = !string.IsNullOrWhiteSpace(nombre);
+        textoAviso.text = "";
     }
 
     void Jugar()
