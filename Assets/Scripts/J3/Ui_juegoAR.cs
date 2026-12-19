@@ -17,7 +17,10 @@ public class CanvasJuegoAR : MonoBehaviour
     [Header("Objetos del menu")]
     [SerializeField] TMP_Text t_vicyder;
     [SerializeField] TMP_Text t_mensaje;
+    [SerializeField] Button b_reiniciogame;
+    [SerializeField] Button b_reiniciovicder;
     public bool aplicacionEnSegundoPlano;
+    public bool combate;
     public bool vicder;
     int nummensaje;
 
@@ -37,7 +40,7 @@ public class CanvasJuegoAR : MonoBehaviour
                 t_mensaje.text = "Hay demasiadas bestias, por favor quita una de ella para empezar el comabte.";
                 break;
             case 3:
-                t_mensaje.text = "";
+                t_mensaje.text = "Vuelve a enfocar los Qr o cambia los Qr";
                 break;
         }
     }
@@ -46,11 +49,20 @@ public class CanvasJuegoAR : MonoBehaviour
         if (vicder) { t_vicyder.text = "¡¡Has Ganado, vuelve a luchar con tu bestia favorita!!"; }
         else t_vicyder.text = "¡¡Has Perdido, vuelve a intentarlo con otra bestia o otra partida!!";
     }
-    public IEnumerator ReinicioyLimpieza() 
-    { 
-    
 
-        yield return new WaitForSeconds(5f);
+    public void BotonReinicio()
+    {
+        GestorCombate.Instance.Reiniciar();
+        AbrirMP();                         
+        StartCoroutine(ReinicioyLimpieza());
+    }
+
+    public IEnumerator ReinicioyLimpieza() 
+    {
+        b_reiniciogame.interactable = false;
+        yield return new WaitForSecondsRealtime(5f);
+        ImagenAObjeto.Instance.Desbloquear();
+        b_reiniciogame.interactable = true;
     }
 
     //interfaz
@@ -96,7 +108,7 @@ public class CanvasJuegoAR : MonoBehaviour
         m_pausa.SetActive(false);
         m_vicyder.SetActive(false);
 
-        Time.timeScale = 0f;
+        //Time.timeScale = 0f;
     }
 
     public void AbrirMC()
@@ -108,7 +120,7 @@ public class CanvasJuegoAR : MonoBehaviour
         m_pausa.SetActive(false);
         m_vicyder.SetActive(false);
 
-        Time.timeScale = 1f;
+        //Time.timeScale = 1f;
     }
     public void AbrirMA()
     {

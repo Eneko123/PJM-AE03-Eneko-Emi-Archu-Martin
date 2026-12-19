@@ -537,7 +537,7 @@ PrefabInstance:
       objectReference: {fileID: 1474585726}
     - target: {fileID: 536773428824388045, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: AbrirMC
+      value: AbrirMP
       objectReference: {fileID: 0}
     - target: {fileID: 536773428824388045, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
@@ -553,13 +553,29 @@ PrefabInstance:
       objectReference: {fileID: 1474585726}
     - target: {fileID: 1310492478597533421, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: AbrirMC
+      value: BotonReinicio
       objectReference: {fileID: 0}
     - target: {fileID: 1310492478597533421, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: CanvasJuegoAR, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 1310492478597533421, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 1391667250456456989, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1474585726}
+    - target: {fileID: 1391667250456456989, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: AbrirMC
+      objectReference: {fileID: 0}
+    - target: {fileID: 1391667250456456989, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CanvasJuegoAR, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1391667250456456989, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
@@ -689,7 +705,7 @@ PrefabInstance:
       objectReference: {fileID: 1474585726}
     - target: {fileID: 5228951284824920597, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: AbrirMC
+      value: BotonReinicio
       objectReference: {fileID: 0}
     - target: {fileID: 5228951284824920597, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
@@ -727,6 +743,14 @@ PrefabInstance:
       propertyPath: t_mensaje
       value: 
       objectReference: {fileID: 1072377312}
+    - target: {fileID: 7094229531038675987, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+      propertyPath: b_reiniciogame
+      value: 
+      objectReference: {fileID: 1283957192}
+    - target: {fileID: 7094229531038675987, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+      propertyPath: b_reiniciovicder
+      value: 
+      objectReference: {fileID: 2035278299}
     - target: {fileID: 7489205639316419311, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -828,6 +852,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1283957192 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1391667250456456989, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+  m_PrefabInstance: {fileID: 1072377311}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!114 &1474585726 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7094229531038675987, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
@@ -1221,6 +1256,17 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
+--- !u!114 &2035278299 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5228951284824920597, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+  m_PrefabInstance: {fileID: 1072377311}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

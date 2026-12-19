@@ -24,15 +24,30 @@ public class ImagenAObjeto : MonoBehaviour
     private Dictionary<string, GameObject> prefabs = new Dictionary<string, GameObject>();
     private Dictionary<string, GameObject> instancias = new Dictionary<string, GameObject>();
 
+    public static ImagenAObjeto Instance;
+    bool bloqueado;
+    HashSet<string> imagenesBloqueadas = new HashSet<string>();
+
     void Awake()
     {
+        Instance = this;
         manager = GetComponent<ARTrackedImageManager>();
         foreach (var par in pares)
             prefabs[par.nombreImagen] = par.prefab;
     }
-
     void OnEnable() { manager.trackablesChanged.AddListener(OnImagenesCambiaron); }
     void OnDisable() { manager.trackablesChanged.RemoveListener(OnImagenesCambiaron); }
+
+    public void LimpiarTodo()
+    {
+        foreach (var o in instancias.Values)
+            if (o != null) Destroy(o);
+        instancias.Clear();
+        bloqueado = true;
+    }
+
+    public void Desbloquear() { bloqueado = false; }
+
 
     void OnImagenesCambiaron(ARTrackablesChangedEventArgs<ARTrackedImage> args)
     {
@@ -42,12 +57,12 @@ public class ImagenAObjeto : MonoBehaviour
 
     void Actualizar(ARTrackedImage imagen)
     {
+        if (bloqueado) return;
         string nombre = imagen.referenceImage.name;
         if (string.IsNullOrEmpty(nombre) || !prefabs.ContainsKey(nombre)) return;
 
-        // Crear solo la primera vez, SIN padre
-        if (!instancias.TryGetValue(nombre, out GameObject obj))
-        {
+        if (!instancias.TryGetValue(nombre, out GameObject obj) || obj == null)
+        { 
             obj = Instantiate(prefabs[nombre]);
             float ancho = imagen.size.x > 0f ? imagen.size.x : 0.1f;
             obj.transform.localScale = prefabs[nombre].transform.localScale * ancho * escalaRelativa;

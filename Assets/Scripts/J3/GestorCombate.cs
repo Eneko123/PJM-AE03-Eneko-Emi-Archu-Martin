@@ -67,6 +67,7 @@ public class GestorCombate : MonoBehaviour
         }
 
         bool jugadorGana = criaturas.Find(c => c.control == Control.Jugador).EstaViva();
+        jugadorGana = uijuegogeneral.vicder;
         uijuegogeneral.AbrirMV();
         Debug.Log(jugadorGana ? "VICTORIA" : "DERROTA");
     }
@@ -74,16 +75,11 @@ public class GestorCombate : MonoBehaviour
     public void Reiniciar()
     {
         StopAllCoroutines();
-
-        foreach (Criaturas c in criaturas)
-        {
-            if (c != null) Destroy(c.gameObject);
-        }
-
         criaturas.Clear();
         combateIniciado = false;
         jugadorHaElegido = false;
         accionJugador = null;
+        ImagenAObjeto.Instance.LimpiarTodo();
     }
 
     public void BotonAtacar() { accionJugador = "atacar"; jugadorHaElegido = true; }
