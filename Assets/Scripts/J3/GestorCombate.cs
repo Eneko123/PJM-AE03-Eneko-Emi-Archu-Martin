@@ -71,6 +71,21 @@ public class GestorCombate : MonoBehaviour
         Debug.Log(jugadorGana ? "VICTORIA" : "DERROTA");
     }
 
+    public void Reiniciar()
+    {
+        StopAllCoroutines();
+
+        foreach (Criaturas c in criaturas)
+        {
+            if (c != null) Destroy(c.gameObject);
+        }
+
+        criaturas.Clear();
+        combateIniciado = false;
+        jugadorHaElegido = false;
+        accionJugador = null;
+    }
+
     public void BotonAtacar() { accionJugador = "atacar"; jugadorHaElegido = true; }
     public void BotonDefender() { accionJugador = "defender"; jugadorHaElegido = true; }
 }
