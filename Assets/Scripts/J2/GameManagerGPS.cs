@@ -17,7 +17,7 @@ public class GameManagerGPS : MonoBehaviour
     public float tiempo;
     public PantallaFinal pantallaFinal;
 
-    // Preguntas asignadas a cada sitio
+    //Preguntas asignadas a cada sitio
     public List<PreguntasData>[] preguntasSitio = new List<PreguntasData>[NUM_SITIOS];
     int[] puntosSitio = new int[NUM_SITIOS];
     int[] indicePregunta = new int[NUM_SITIOS];
@@ -58,7 +58,7 @@ public class GameManagerGPS : MonoBehaviour
     }
     */
 
-    // Devuelve true si acierta
+   
     public bool Responder(int sitio, int opcion)
     {
         bool acierto = opcion == PreguntaActual(sitio).indiceCorrecta;
@@ -72,7 +72,7 @@ public class GameManagerGPS : MonoBehaviour
         return acierto;
     }
 
-    // Se aleja antes de acabar: pierde progreso, mismas 5 preguntas
+    // Se aleja antes de acabar pierde progreso, mismas 5 preguntas
     public void AbandonarSitio(int sitio)
     {
         if (sitioCompletado[sitio]) return;
@@ -86,7 +86,7 @@ public class GameManagerGPS : MonoBehaviour
     void TerminarPartida()
     {
         jugando = false;
-        // Aquí el ranking del menú recogerá: nombreJugador, PuntosTotales(), tiempo
+       
         pantallaFinal.Mostrar(nombreJugador, PuntosTotales(), tiempo);
     }
 
