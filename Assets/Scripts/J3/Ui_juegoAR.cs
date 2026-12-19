@@ -109,6 +109,7 @@ public class CanvasJuegoAR : MonoBehaviour
         m_vicyder.SetActive(false);
 
         //Time.timeScale = 0f;
+        GestorCombate.Instance.ReiniciarEstadisticas();
     }
 
     public void AbrirMC()

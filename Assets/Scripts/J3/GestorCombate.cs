@@ -9,10 +9,17 @@ public class GestorCombate : MonoBehaviour
     [Header("Paneles del Canvas")]
     public CanvasJuegoAR uijuegogeneral;  
 
+    [Header("Objetos de gestion")]
     public List<Criaturas> criaturas = new List<Criaturas>();
     bool combateIniciado;
     bool jugadorHaElegido;
     string accionJugador;
+
+    [Header("Estadísticas")]
+    public float mejorTiempo = float.MaxValue;   // combate ganado más corto
+    public float ultimoTiempo;
+    public int victoriasSeguidas;
+    float inicioCombate;
 
     void Awake() { Instance = this; }
 
@@ -35,6 +42,7 @@ public class GestorCombate : MonoBehaviour
     {
         if (combateIniciado || criaturas.Count < 2) return;
         combateIniciado = true;
+        inicioCombate = Time.time;
         uijuegogeneral.AbrirMG();
         StartCoroutine(BucleCombate());
     }
@@ -67,6 +75,7 @@ public class GestorCombate : MonoBehaviour
         }
 
         bool jugadorGana = criaturas.Find(c => c.control == Control.Jugador).EstaViva();
+        RegistrarResultado(jugadorGana);
         uijuegogeneral.vicder = jugadorGana;
         uijuegogeneral.AbrirMV();
         Debug.Log(jugadorGana ? "VICTORIA" : "DERROTA");
@@ -80,6 +89,27 @@ public class GestorCombate : MonoBehaviour
         jugadorHaElegido = false;
         accionJugador = null;
         ImagenAObjeto.Instance.LimpiarTodo();
+    }
+
+    void RegistrarResultado(bool jugadorGana)
+    {
+        ultimoTiempo = Time.time - inicioCombate;
+
+        if (jugadorGana)
+        {
+            victoriasSeguidas++;
+            if (ultimoTiempo < mejorTiempo) mejorTiempo = ultimoTiempo;
+        }
+        else
+        {
+            victoriasSeguidas = 0;
+        }
+    }
+    public void ReiniciarEstadisticas()
+    {
+        mejorTiempo = float.MaxValue;
+        ultimoTiempo = 0f;
+        victoriasSeguidas = 0;
     }
 
     public void BotonAtacar() { accionJugador = "atacar"; jugadorHaElegido = true; }
