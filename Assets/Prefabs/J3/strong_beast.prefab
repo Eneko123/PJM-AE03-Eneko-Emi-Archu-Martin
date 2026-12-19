@@ -165,7 +165,7 @@ GameObject:
   - component: {fileID: 4454975735521139603}
   - component: {fileID: 1414325179630135787}
   m_Layer: 0
-  m_Name: bunny_beast
+  m_Name: strong_beast
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
