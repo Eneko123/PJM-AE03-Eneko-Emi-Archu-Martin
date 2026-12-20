@@ -4,37 +4,32 @@ using UnityEngine.UI;
 
 public class PantallaInicio : MonoBehaviour
 {
-    public TMP_InputField inputNombre;
     public Button botonJugar;
-    public TextMeshProUGUI textoAviso;
+    public TextMeshProUGUI textoAviso;   // ahora muestra "Jugador: ..."
     public TextMeshProUGUI textoGPS;
-    bool nombreValido;
+    public GameObject panelMapa;
+    string nombre;
 
     void Start()
     {
-        nombreValido = false;
-        textoAviso.text = "";
-        inputNombre.onValueChanged.AddListener(ComprobarNombre);
+        var gm = GameManager.instance;
+        nombre = (gm != null && gm.HasPlayerName) ? gm.playerName : "Invitado";
+        textoAviso.text = $"Jugador: {nombre}";
         botonJugar.onClick.AddListener(Jugar);
     }
 
     void Update()
     {
         bool gps = GPSManager.Instance.listo;
-        botonJugar.interactable = nombreValido && gps;
+        botonJugar.interactable = gps;      // solo espera al GPS
         textoGPS.text = gps ? "" : "Buscando GPS...";
-    }
-
-    void ComprobarNombre(string nombre)
-    {
-        nombreValido = !string.IsNullOrWhiteSpace(nombre);
-        textoAviso.text = "";
     }
 
     void Jugar()
     {
-        GameManagerGPS.Instance.EmpezarPartida(inputNombre.text.Trim());
+        GameManagerGPS.Instance.EmpezarPartida(nombre);
         SitiosGPS.Instance.CrearSitios();
-        gameObject.SetActive(false); // oculta el panel de inicio
+        panelMapa.SetActive(true);
+        gameObject.SetActive(false);
     }
 }
