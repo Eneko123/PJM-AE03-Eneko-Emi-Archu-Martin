@@ -15,7 +15,7 @@ public class RankingUI : MonoBehaviour
 
     void Start()
     {
-        provider = new LocalRankingProvider();
+        provider = RankingService.Provider;
 
         btnMG1.onClick.AddListener(() => Show(1));
         btnMG2.onClick.AddListener(() => Show(2));
@@ -38,11 +38,14 @@ public class RankingUI : MonoBehaviour
         entries.Sort((a, b) =>
             RankingService.IsBetter(a.score, a.time, b.score, b.time) ? -1 :
             RankingService.IsBetter(b.score, b.time, a.score, a.time) ? 1 : 0);
+
+        string yo = GameManager.instance.playerName;
         for (int i = 0; i < entries.Count; i++)
         {
-            var row = Instantiate(rowPrefab, rowsContainer);
-            row.Set(i + 1, entries[i].playerName, entries[i].score, entries[i].time);
-            Debug.Log(entries[i].time);
+            var e = entries[i];
+            string nombre = string.Equals(e.playerName, yo, System.StringComparison.OrdinalIgnoreCase)
+                ? e.playerName + " (tú)" : e.playerName;
+            Instantiate(rowPrefab, rowsContainer).Set(i + 1, nombre, e.score, e.time);
         }
     }
 }

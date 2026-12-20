@@ -1,19 +1,41 @@
+using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 public class LocalRankingProvider : IRankingProvider
 {
-    public void SubmitScore(int minigame, RankingEntry entry) { } // ya se guarda en PlayerPrefs
+    [Serializable]
+    public class RankingData { public List<RankingEntry> entries = new List<RankingEntry>(); }
 
-    public void GetRanking(int minigame, System.Action<List<RankingEntry>> onDone)
+    static string Key(int minigame) => $"Ranking_MG{minigame}";
+
+    static List<RankingEntry> Load(int minigame)
     {
-        var gm = GameManager.instance;
-        var list = new List<RankingEntry>();
-        switch (minigame)
-        {
-            case 1: list.Add(new RankingEntry { playerName = "Tú", score = gm.bestOleadaMax, time = gm.bestTimerMG1 }); break;
-            case 2: list.Add(new RankingEntry { playerName = "Tú", score = gm.bestCorrectQuestinos, time = gm.bestTimerMG2 }); break;
-            case 3: list.Add(new RankingEntry { playerName = "Tú", score = gm.bestEnemysFrequentlyDefeated, time = gm.bestTimerMG3 }); break;
-        }
-        onDone(list);
+        string json = PlayerPrefs.GetString(Key(minigame), "");
+        if (string.IsNullOrEmpty(json)) return new List<RankingEntry>();
+        var data = JsonUtility.FromJson<RankingData>(json);
+        return data?.entries ?? new List<RankingEntry>();
     }
+
+    static void Save(int minigame, List<RankingEntry> list)
+    {
+        PlayerPrefs.SetString(Key(minigame), JsonUtility.ToJson(new RankingData { entries = list }));
+        PlayerPrefs.Save();
+    }
+
+    public void SubmitScore(int minigame, RankingEntry entry)
+    {
+        var list = Load(minigame);
+        int i = list.FindIndex(e =>
+            string.Equals(e.playerName, entry.playerName, StringComparison.OrdinalIgnoreCase));
+
+        if (i < 0) list.Add(entry);                                   // jugador nuevo
+        else if (RankingService.IsBetter(entry.score, entry.time,
+                                         list[i].score, list[i].time))
+            list[i] = entry;                                          // mejora su marca
+
+        Save(minigame, list);
+    }
+
+    public void GetRanking(int minigame, Action<List<RankingEntry>> onDone) => onDone(Load(minigame));
 }

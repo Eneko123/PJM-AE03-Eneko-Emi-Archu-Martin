@@ -18,7 +18,7 @@ public class Salir : MonoBehaviour
     }
     public void SalirAlMenu()
     {
-        SceneManager.LoadScene("MainMenu");
         gm.FinishMinigame(1, player.puntuacion, player.tiempo);
+        SceneManager.LoadScene("MainMenu");
     }
 }

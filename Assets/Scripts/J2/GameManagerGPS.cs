@@ -86,7 +86,7 @@ public class GameManagerGPS : MonoBehaviour
     void TerminarPartida()
     {
         jugando = false;
-       
+        GameManager.instance?.FinishMinigame(2, PuntosTotales(), tiempo);
         pantallaFinal.Mostrar(nombreJugador, PuntosTotales(), tiempo);
     }
 
