@@ -5,6 +5,7 @@ public class Player : MonoBehaviour
     public int puntuacion = 0;
     public float tiempo = 0;
     public bool jugando = true;
+    public GameObject panelGO;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
 
@@ -21,6 +22,7 @@ public class Player : MonoBehaviour
         //perder
         Debug.Log("Perder");
         jugando = false;
+        panelGO.SetActive(true);
     }
     public void PasarOleada()
     {

@@ -3,10 +3,14 @@ using UnityEngine;
 public class Rueda : MonoBehaviour
 {
     public float speed = 10;
+    public CreadorDeOleadas creadorDeOleadas;
+    public Player player;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        creadorDeOleadas = GameObject.Find("CreadorDeOleadas").GetComponent<CreadorDeOleadas>();
+        player = GameObject.Find("Player").GetComponent<Player>();
     }
 
     // Update is called once per frame
@@ -19,11 +23,13 @@ public class Rueda : MonoBehaviour
         if (collision.gameObject.CompareTag("PERDER"))
         {
             //perder
+            Debug.Log("GAMEOVER");
+            player.Perder();
         }
         if (collision.gameObject.CompareTag("pinchoTornillo"))
         {
             //perder
-            Debug.Log("GAMEOVER");
+            creadorDeOleadas.EnemigoMuerto();
             Destroy(collision.gameObject);
             Destroy(this.gameObject);
         }

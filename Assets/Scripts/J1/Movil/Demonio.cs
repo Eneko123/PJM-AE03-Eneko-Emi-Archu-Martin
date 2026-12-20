@@ -6,9 +6,13 @@ public class Demonio : MonoBehaviour
     public Vector2 direccion;
     public Player player;
     public GameManager gm;
+    public CreadorDeOleadas creadorDeOleadas;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        creadorDeOleadas = GameObject.Find("CreadorDeOleadas").GetComponent<CreadorDeOleadas>();
+        player = GameObject.Find("Player").GetComponent<Player>();
+
         direccion = (player.transform.position - transform.position).normalized;
     }
 
@@ -19,17 +23,20 @@ public class Demonio : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.CompareTag("PERDER") || (collision.gameObject.CompareTag("Player")))
+        if (collision.CompareTag("PERDER") ||
+            collision.CompareTag("Player"))
         {
-            Destroy(this.gameObject);
-            //perder
+            Destroy(gameObject);
             Debug.Log("GAMEOVER");
+            return;
         }
-        if (collision.gameObject.CompareTag("CRUCIFIJO"))
-        {
-            Destroy(collision.gameObject);
-            Destroy(this.gameObject);
-        }   
-    }
 
+        // Solo el crucifijo puede eliminar al Demonio
+        if (collision.CompareTag("CRUCIFIJO"))
+        {
+            creadorDeOleadas.EnemigoMuerto();
+            Destroy(collision.gameObject);
+            Destroy(gameObject);
+        }
+    }
 }

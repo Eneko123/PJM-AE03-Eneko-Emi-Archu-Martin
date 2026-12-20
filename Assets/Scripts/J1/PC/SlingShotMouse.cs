@@ -21,8 +21,8 @@ public class SlingShotMouse : MonoBehaviour
 
     [Header("Munición")]
     public int cantidadTornillos = 10;
-    public int cantidadAgujas = 5;
-    public int cantidadCrucifijos = 3;
+    public int cantidadAgujas = 10;
+    public int cantidadCrucifijos = 10;
 
     private int tornillosRestantes;
     private int agujasRestantes;
@@ -163,6 +163,8 @@ public class SlingShotMouse : MonoBehaviour
 
             proyectilActual.gravityScale = 1f;
             proyectilActual.linearVelocity = velocidad;
+
+            Destroy(proyectilActual.gameObject, 3f);
 
             corrutinaSiguiente =
                 StartCoroutine(CrearSiguienteProyectil());
@@ -464,5 +466,11 @@ public class SlingShotMouse : MonoBehaviour
     public int ObtenerCrucifijosRestantes()
     {
         return crucifijosRestantes;
+    }
+    public void ObtenerMunicion()
+    {
+        cantidadAgujas += 5;
+        cantidadTornillos += 5;
+        cantidadCrucifijos += 5;
     }
 }
