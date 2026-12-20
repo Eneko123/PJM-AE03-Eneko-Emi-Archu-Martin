@@ -23,11 +23,11 @@ public class Demonio : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("PERDER") ||
-            collision.CompareTag("Player"))
+        if (collision.CompareTag("Player"))
         {
             Destroy(gameObject);
             Debug.Log("GAMEOVER");
+            player.Perder();
             return;
         }
 
