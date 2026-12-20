@@ -18,7 +18,7 @@ public class ImagenAObjeto : MonoBehaviour
     [Tooltip("Tamaño del objeto respecto al ancho de la imagen")]
     public float escalaRelativa = 0.6f;
     [Tooltip("Separación extra (metros) para no tocar la imagen")]
-    public float separacion = 0.02f;
+    public float separacion = 0.03f;
 
     private ARTrackedImageManager manager;
     private Dictionary<string, GameObject> prefabs = new Dictionary<string, GameObject>();
@@ -27,6 +27,7 @@ public class ImagenAObjeto : MonoBehaviour
     public static ImagenAObjeto Instance;
     bool bloqueado;
     int cartasescena;
+    public float offsetY = 140f;
     HashSet<string> imagenesBloqueadas = new HashSet<string>();
 
     void Awake()
@@ -84,7 +85,7 @@ public class ImagenAObjeto : MonoBehaviour
             Vector3 haciaCamara = cam.transform.position - t.position;
             haciaCamara.y = 0f;
             if (haciaCamara.sqrMagnitude > 0.0001f)
-                rot = Quaternion.LookRotation(haciaCamara);
+               obj.transform.rotation = rot * Quaternion.Euler(0f, offsetY, 0f);
         }
         obj.transform.rotation = rot;
 
