@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
-    public int puntuacion = 0;
+    public int puntuacion = -100;
     public float tiempo = 0;
     public bool jugando = true;
     public GameObject panelGO;
@@ -26,7 +26,7 @@ public class Player : MonoBehaviour
     }
     public void PasarOleada()
     {
-        puntuacion = +100;
+        puntuacion += 100;
     }
 
 

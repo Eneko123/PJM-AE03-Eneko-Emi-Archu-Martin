@@ -17,6 +17,7 @@ public class Rueda : MonoBehaviour
     void Update()
     {
         this.gameObject.transform.Translate(Vector3.left * speed * Time.deltaTime);
+        this.gameObject.transform.GetChild(0).Rotate(Vector3.forward * speed * Time.deltaTime * 20);
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {

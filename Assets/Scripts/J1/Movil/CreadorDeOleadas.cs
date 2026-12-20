@@ -19,7 +19,7 @@ public class CreadorDeOleadas : MonoBehaviour
         player.PasarOleada();
         int numero = Random.Range(0, prefabOleadas.Length);
 
-        GameObject oleada = Instantiate(prefabOleadas[numero]);
+        GameObject oleada = Instantiate(prefabOleadas[numero], Vector3.zero, Quaternion.identity);
 
         // Cuenta los enemigos que contiene la oleada
         enemigosVivos = oleada.transform.childCount;

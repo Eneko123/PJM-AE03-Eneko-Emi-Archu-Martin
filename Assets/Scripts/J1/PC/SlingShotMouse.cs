@@ -469,8 +469,8 @@ public class SlingShotMouse : MonoBehaviour
     }
     public void ObtenerMunicion()
     {
-        cantidadAgujas += 5;
-        cantidadTornillos += 5;
-        cantidadCrucifijos += 5;
+        agujasRestantes += 5;
+        tornillosRestantes += 5;
+        crucifijosRestantes += 5;
     }
 }
