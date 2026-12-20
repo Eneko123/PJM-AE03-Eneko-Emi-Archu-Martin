@@ -20,6 +20,7 @@ public class GestorCombate : MonoBehaviour
     public float ultimoTiempo;
     public int victoriasSeguidas;
     float inicioCombate;
+    float tiempoRacha;
 
     void Awake() { Instance = this; }
 
@@ -98,11 +99,16 @@ public class GestorCombate : MonoBehaviour
         if (jugadorGana)
         {
             victoriasSeguidas++;
+            tiempoRacha += ultimoTiempo;
             if (ultimoTiempo < mejorTiempo) mejorTiempo = ultimoTiempo;
+
+            // Se envía en cada victoria: el proveedor solo guarda la marca si mejora la del jugador
+            GameManager.instance?.FinishMinigame(3, victoriasSeguidas, tiempoRacha);
         }
         else
         {
             victoriasSeguidas = 0;
+            tiempoRacha = 0f;
         }
     }
     public void ReiniciarEstadisticas()
@@ -110,6 +116,7 @@ public class GestorCombate : MonoBehaviour
         mejorTiempo = float.MaxValue;
         ultimoTiempo = 0f;
         victoriasSeguidas = 0;
+        tiempoRacha = 0f;
     }
 
     public void BotonAtacar() { accionJugador = "atacar"; jugadorHaElegido = true; }
