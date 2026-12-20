@@ -429,6 +429,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GestorCombate
   uijuegogeneral: {fileID: 1474585726}
   criaturas: []
+  mejorTiempo: 3.4028235e+38
+  ultimoTiempo: 0
+  victoriasSeguidas: 0
 --- !u!4 &677158691
 Transform:
   m_ObjectHideFlags: 0
@@ -1127,7 +1130,8 @@ MonoBehaviour:
   - nombreImagen: Dragon
     prefab: {fileID: 6618992943377619217, guid: 7c9f5fd9d68ea2b4db25bd0a92e390d7, type: 3}
   escalaRelativa: 0.6
-  separacion: 0.02
+  separacion: 0.03
+  offsetY: -140
 --- !u!114 &1962737408
 MonoBehaviour:
   m_ObjectHideFlags: 0

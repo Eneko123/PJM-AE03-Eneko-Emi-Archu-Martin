@@ -7,7 +7,7 @@ public class BarraVida : MonoBehaviour
     public Image relleno;
 
     public Color colorJugador = Color.green;
-    public Color colorNPC = Color.orange;
+    public Color colorNPC = Color.red;
 
     Control controlAnterior;
     bool colorAsignado;
