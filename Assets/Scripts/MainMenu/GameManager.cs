@@ -6,6 +6,10 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager instance { get; private set; }
 
+    public string playerName { get; private set; }
+    public bool HasPlayerName => !string.IsNullOrWhiteSpace(playerName);
+    const string NameKey = "PlayerName";
+
     [Header("Estadisticas del minijuego 1 (2D)")]
     [Tooltip("Oleada maxima alcanzada")]
     public int oleadaMax = 0;
@@ -32,6 +36,7 @@ public class GameManager : MonoBehaviour
         if (instance != null && instance != this) { Destroy(gameObject); return; }
         instance = this;
         DontDestroyOnLoad(gameObject);
+        playerName = PlayerPrefs.GetString(NameKey, "");
         LoadRecords();
     }
 
@@ -45,6 +50,14 @@ public class GameManager : MonoBehaviour
         Time.timeScale = (paused) ? 0f : 1f;
     }
 
+    public void SetPlayerName(string n)
+    {
+        playerName = n.Trim();
+        PlayerPrefs.SetString(NameKey, playerName);
+        PlayerPrefs.Save();
+        LoadRecords();   // recarga los récords del jugador nuevo
+    }
+
 
     void Start()
     {
@@ -56,55 +69,46 @@ public class GameManager : MonoBehaviour
         
     }
 
+    // Récords personales del jugador actual, leídos del ranking
     void LoadRecords()
     {
-        bestOleadaMax = PlayerPrefs.GetInt("Record_Oleada", 0);
-        bestTimerMG1 = PlayerPrefs.GetFloat("Record_TimerMG1", 0);
-        bestCorrectQuestinos = PlayerPrefs.GetInt("Record_Questions", 0);
-        bestTimerMG2 = PlayerPrefs.GetFloat("Record_TimerMG2", 0);
-        bestEnemysFrequentlyDefeated = PlayerPrefs.GetInt("Record_EnemyDefeated", 0);
-        bestTimerMG3 = PlayerPrefs.GetFloat("Record_TimerMG3", 0);
+        var p = RankingService.Provider;
+        p.GetRanking(1, l => { var e = Mine(l); bestOleadaMax = (int)e.score; bestTimerMG1 = e.time; });
+        p.GetRanking(2, l => { var e = Mine(l); bestCorrectQuestinos = (int)e.score; bestTimerMG2 = e.time; });
+        p.GetRanking(3, l => { var e = Mine(l); bestEnemysFrequentlyDefeated = (int)e.score; bestTimerMG3 = e.time; });
     }
+
+    RankingEntry Mine(List<RankingEntry> list) =>
+    list.Find(e => string.Equals(e.playerName, playerName, System.StringComparison.OrdinalIgnoreCase));
 
     // Llamar al pulsar "Salir" (o al terminar la partida) en cada minijuego
     public void FinishMinigame(int minigame, int score, float time)
     {
+        if (!HasPlayerName) return;
+
         switch (minigame)
         {
             case 1:
                 oleadaMax = score; timerMG1 = time;
                 if (RankingService.IsBetter(score, time, bestOleadaMax, bestTimerMG1))
-                {
-                    oleadaMax = bestOleadaMax; timerMG1 = bestTimerMG1;
-                    PlayerPrefs.SetInt("Record_Oleada", oleadaMax);
-                    PlayerPrefs.SetFloat("Record_TimerMG1", timerMG1);
-                }
+                { bestOleadaMax = score; bestTimerMG1 = time; }
                 break;
             case 2:
                 correctQuestinos = score; timerMG2 = time;
                 if (RankingService.IsBetter(score, time, bestCorrectQuestinos, bestTimerMG2))
-                {
-                    correctQuestinos = bestCorrectQuestinos; timerMG2 = bestTimerMG2;
-                    PlayerPrefs.SetInt("Record_Questions", correctQuestinos);
-                    PlayerPrefs.SetFloat("Record_TimerMG2", timerMG2);
-                }
+                { bestCorrectQuestinos = score; bestTimerMG2 = time; }
                 break;
             case 3:
                 enemysFrequentlyDefeated = score; timerMG3 = time;
                 if (RankingService.IsBetter(score, time, bestEnemysFrequentlyDefeated, bestTimerMG3))
-                {
-                    enemysFrequentlyDefeated = bestEnemysFrequentlyDefeated; timerMG3 = bestTimerMG3;
-                    PlayerPrefs.SetInt("Record_EnemyDefeated", enemysFrequentlyDefeated);
-                    PlayerPrefs.SetFloat("Record_TimerMG3", timerMG3);
-                }
+                { bestEnemysFrequentlyDefeated = score; bestTimerMG3 = time; }
                 break;
             default: return;
         }
-        PlayerPrefs.Save();
 
-        // Se envía la partida actual; el servidor/provider decide si mejora el récord
+        // El provider guarda solo si mejora la marca de ese jugador
         RankingService.Provider.SubmitScore(minigame,
-            new RankingEntry { playerName = "Tú", score = score, time = time });
+            new RankingEntry { playerName = playerName, score = score, time = time });
     }
 
     public void ChangeScene(string esceneName)
