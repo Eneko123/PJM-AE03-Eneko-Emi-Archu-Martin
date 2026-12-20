@@ -1027,7 +1027,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1401, y: -571}
+  m_AnchoredPosition: {x: -833, y: -411}
   m_SizeDelta: {x: 200, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &950104830
@@ -2167,6 +2167,87 @@ MonoBehaviour:
   tiempo: 0
   jugando: 1
   panelGO: {fileID: 1424952179}
+--- !u!1001 &1468767980
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1399161943562371718, guid: c5101b9eea8335149b2299081a5b70c0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.74
+      objectReference: {fileID: 0}
+    - target: {fileID: 1399161943562371718, guid: c5101b9eea8335149b2299081a5b70c0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.33
+      objectReference: {fileID: 0}
+    - target: {fileID: 1950973350156099910, guid: c5101b9eea8335149b2299081a5b70c0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 4.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 1950973350156099910, guid: c5101b9eea8335149b2299081a5b70c0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4712996355087627687, guid: c5101b9eea8335149b2299081a5b70c0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4712996355087627687, guid: c5101b9eea8335149b2299081a5b70c0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4712996355087627687, guid: c5101b9eea8335149b2299081a5b70c0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4712996355087627687, guid: c5101b9eea8335149b2299081a5b70c0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4712996355087627687, guid: c5101b9eea8335149b2299081a5b70c0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4712996355087627687, guid: c5101b9eea8335149b2299081a5b70c0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4712996355087627687, guid: c5101b9eea8335149b2299081a5b70c0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4712996355087627687, guid: c5101b9eea8335149b2299081a5b70c0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4712996355087627687, guid: c5101b9eea8335149b2299081a5b70c0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4712996355087627687, guid: c5101b9eea8335149b2299081a5b70c0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5032085321083602314, guid: c5101b9eea8335149b2299081a5b70c0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 6.72
+      objectReference: {fileID: 0}
+    - target: {fileID: 5032085321083602314, guid: c5101b9eea8335149b2299081a5b70c0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.61
+      objectReference: {fileID: 0}
+    - target: {fileID: 5597510286858627771, guid: c5101b9eea8335149b2299081a5b70c0, type: 3}
+      propertyPath: m_Name
+      value: Oleada9
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c5101b9eea8335149b2299081a5b70c0, type: 3}
 --- !u!1 &1776040919
 GameObject:
   m_ObjectHideFlags: 0
@@ -2607,3 +2688,4 @@ SceneRoots:
   - {fileID: 361416416}
   - {fileID: 1186984127}
   - {fileID: 793573089}
+  - {fileID: 1468767980}
