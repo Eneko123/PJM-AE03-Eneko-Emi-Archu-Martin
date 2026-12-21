@@ -1,8 +1,9 @@
-using UnityEngine;
-using UnityEngine.UI;
-using TMPro;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class CanvasJuegoAR : MonoBehaviour
 {
@@ -98,6 +99,11 @@ public class CanvasJuegoAR : MonoBehaviour
     /// <summary>
     /// Contol de menus
     /// </summary>
+    
+    public void VolverMain()
+    {
+        SceneManager.LoadScene("MainMenu");
+    }
 
     public void AbrirMI()
     { 

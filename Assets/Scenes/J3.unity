@@ -718,6 +718,22 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 5231741919563669628, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1474585726}
+    - target: {fileID: 5231741919563669628, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: VolverMain
+      objectReference: {fileID: 0}
+    - target: {fileID: 5231741919563669628, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CanvasJuegoAR, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5231741919563669628, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 5445595574075730449, guid: ac709d57ee7be234a861edf15dcbf155, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -1123,7 +1139,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ImagenAObjeto
   pares:
-  - nombreImagen: Pulpo
+  - nombreImagen: Cerdo
     prefab: {fileID: 4919195886242779584, guid: 8dd151cb6fc0b944f8cab82cdd31c2bf, type: 3}
   - nombreImagen: Pajaro
     prefab: {fileID: 3040942739757794489, guid: e35c67eecb839424f8fb67bb60bcaecb, type: 3}

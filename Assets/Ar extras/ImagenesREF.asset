@@ -51,8 +51,8 @@ MonoBehaviour:
       m_GuidLow: 5608617216787783864
       m_GuidHigh: 1406230291099771015
     m_SerializedTextureGuid:
-      m_GuidLow: 17623822408541150034
-      m_GuidHigh: 7293139382883214939
+      m_GuidLow: 4869585663814149172
+      m_GuidHigh: 10759349957590190906
     m_Size: {x: 0, y: 0}
     m_SpecifySize: 0
     m_Name: Dragon
@@ -61,8 +61,8 @@ MonoBehaviour:
       m_GuidLow: 5165884533774435943
       m_GuidHigh: 9660647885940357518
     m_SerializedTextureGuid:
-      m_GuidLow: 9684111481401653817
-      m_GuidHigh: 6554676137602237482
+      m_GuidLow: 13593189109119186609
+      m_GuidHigh: 17903711783112445464
     m_Size: {x: 0, y: 0}
     m_SpecifySize: 0
     m_Name: Pajaro
@@ -71,9 +71,9 @@ MonoBehaviour:
       m_GuidLow: 5556528850761370541
       m_GuidHigh: 12967855114105807016
     m_SerializedTextureGuid:
-      m_GuidLow: 15511636510468684723
-      m_GuidHigh: 2067270914760471288
+      m_GuidLow: 15606153142499380801
+      m_GuidHigh: 9843332728020371963
     m_Size: {x: 0, y: 0}
     m_SpecifySize: 0
-    m_Name: Pulpo
+    m_Name: Cerdo
     m_Texture: {fileID: 0}
