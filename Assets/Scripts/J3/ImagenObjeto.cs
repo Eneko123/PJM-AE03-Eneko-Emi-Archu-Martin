@@ -19,6 +19,8 @@ public class ImagenAObjeto : MonoBehaviour
     public float escalaRelativa = 0.6f;
     [Tooltip("Separación extra (metros) para no tocar la imagen")]
     public float separacion = 0.03f;
+    [Tooltip("Distancia extra hacia delante, en metros")]
+    public float distanciaDelante = 0.02f;
 
     private ARTrackedImageManager manager;
     private Dictionary<string, GameObject> prefabs = new Dictionary<string, GameObject>();
@@ -85,12 +87,12 @@ public class ImagenAObjeto : MonoBehaviour
             Vector3 haciaCamara = cam.transform.position - t.position;
             haciaCamara.y = 0f;
             if (haciaCamara.sqrMagnitude > 0.0001f)
-               obj.transform.rotation = rot * Quaternion.Euler(0f, offsetY, 0f);
+                rot = Quaternion.LookRotation(haciaCamara) * Quaternion.Euler(0f, offsetY, 0f);
+            obj.transform.rotation = rot;
         }
         obj.transform.rotation = rot;
 
-        float radio = RadioDe(obj);
-        obj.transform.position = t.position + t.up * (radio + separacion);
+        obj.transform.position = PosicionDelante(imagen, obj);
     }
 
     float RadioDe(GameObject go)
@@ -128,5 +130,29 @@ public class ImagenAObjeto : MonoBehaviour
         }
 
         cartasescena = visibles;
+    }
+
+    Vector3 PosicionDelante(ARTrackedImage imagen, GameObject obj)
+    {
+        Transform t = imagen.transform;
+        float radio = RadioDe(obj);
+
+        // Dirección sobre el plano de la carta que apunta hacia el jugador
+        Vector3 delante = t.forward;
+        Camera cam = Camera.main;
+        if (cam != null)
+        {
+            Vector3 haciaCam = Vector3.ProjectOnPlane(cam.transform.position - t.position, t.up);
+            if (haciaCam.sqrMagnitude > 0.0001f)
+                delante = haciaCam.normalized;
+        }
+
+        // Medio alto de la carta + radio del objeto, para que no se solape con ella
+        float mitadCarta = imagen.size.y * 0.5f;
+        Vector3 pos = t.position + delante * (mitadCarta + radio + distanciaDelante);
+
+        // Apoyado sobre la superficie en lugar de flotando
+        pos += t.up * (radio * 0.5f + separacion);
+        return pos;
     }
 }
