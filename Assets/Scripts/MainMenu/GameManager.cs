@@ -13,21 +13,18 @@ public class GameManager : MonoBehaviour
     public string uid { get; private set; }
 
     [Header("Estadisticas del minijuego 1 (2D)")]
-    [Tooltip("Oleada maxima alcanzada")]
     public int oleadaMax = 0;
     public float timerMG1 = 0;
     public int bestOleadaMax = 0;
     public float bestTimerMG1 = 0;
 
     [Header("Estadisticas del minijuego 2 (GPS)")]
-    [Tooltip("Preguntas bien respondidas")]
     public int correctQuestinos = 0;
     public float timerMG2 = 0;
     public int bestCorrectQuestinos = 0;
     public float bestTimerMG2 = 0;
 
     [Header("Estadisticas del minijuego 3 (AR)")]
-    [Tooltip("Cantidad de enemigos seguidos derrotados")]
     public int enemysFrequentlyDefeated = 0;
     public float timerMG3 = 0;
     public int bestEnemysFrequentlyDefeated = 0;
@@ -39,7 +36,6 @@ public class GameManager : MonoBehaviour
         instance = this;
         DontDestroyOnLoad(gameObject);
         playerName = PlayerPrefs.GetString(NameKey, "");
-        LoadRecords();
     }
 
     private void OnDestroy()
@@ -49,30 +45,18 @@ public class GameManager : MonoBehaviour
 
     private void OnApplicationPause(bool paused)
     {
-        Time.timeScale = (paused) ? 0f : 1f;
+        Time.timeScale = paused ? 0f : 1f;
     }
 
     public void SetPlayerName(string n)
     {
-        playerName = n.Trim();
+        playerName = (n ?? "").Trim();
         PlayerPrefs.SetString(NameKey, playerName);
         PlayerPrefs.Save();
-        LoadRecords();   // recarga los récords del jugador nuevo
+        LoadRecords();
     }
 
-
-    void Start()
-    {
-        
-    }
-
-    void Update()
-    {
-        
-    }
-
-    // Récords personales del jugador actual, leídos del ranking
-    void LoadRecords()
+    public void LoadRecords()
     {
         var p = RankingService.Provider;
         p.GetRanking(1, l => { var e = Mine(l); bestOleadaMax = (int)e.score; bestTimerMG1 = e.time; });
@@ -80,11 +64,13 @@ public class GameManager : MonoBehaviour
         p.GetRanking(3, l => { var e = Mine(l); bestEnemysFrequentlyDefeated = (int)e.score; bestTimerMG3 = e.time; });
     }
 
-
-    // Llamar al pulsar "Salir" (o al terminar la partida) en cada minijuego
     public void FinishMinigame(int minigame, int score, float time)
     {
-        if (!HasPlayerName) return;
+        if (!HasPlayerName)
+        {
+            Debug.LogWarning("[GameManager] FinishMinigame omitido: falta playerName.");
+            return;
+        }
 
         switch (minigame)
         {
@@ -103,19 +89,43 @@ public class GameManager : MonoBehaviour
                 if (RankingService.IsBetter(score, time, bestEnemysFrequentlyDefeated, bestTimerMG3))
                 { bestEnemysFrequentlyDefeated = score; bestTimerMG3 = time; }
                 break;
-            default: return;
+            default:
+                return;
         }
 
-        // El provider guarda solo si mejora la marca de ese jugador
-        RankingService.Provider.SubmitScore(minigame,
-            new RankingEntry { uid = uid, playerName = playerName, score = score, time = time });
+        try
+        {
+            string displayName = Firebase.Auth.FirebaseAuth.DefaultInstance?.CurrentUser?.DisplayName;
+            if (string.IsNullOrEmpty(displayName))
+                displayName = PlayerPrefs.GetString("PlayerName", "Jugador");
+
+            var entry = new RankingEntry
+            {
+                playerName = displayName,
+                score = score,
+                time = time
+            };
+
+            RankingService.Provider?.SubmitScore(minigame, entry);
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning($"[GameManager] No se pudo enviar ranking al salir: {ex.Message}");
+        }
     }
 
     public void OnLoggedIn(string newUid, string displayName)
     {
         uid = newUid;
-        if (!HasPlayerName) SetPlayerName(displayName);   // nombre visible por defecto
-        RankingService.Provider = new FirebaseRankingProvider();
+        if (!HasPlayerName && !string.IsNullOrWhiteSpace(displayName))
+        {
+            playerName = displayName.Trim();
+            PlayerPrefs.SetString(NameKey, playerName);
+            PlayerPrefs.Save();
+        }
+
+        RankingService.Provider = new RealtimeRankingProvider();
+        Debug.Log($"[GameManager] Sesión Firebase activa: {uid} ({playerName})");
         LoadRecords();
     }
 
@@ -123,6 +133,7 @@ public class GameManager : MonoBehaviour
     {
         uid = null;
         RankingService.Provider = new LocalRankingProvider();
+        Debug.Log("[GameManager] Sesión cerrada, usando ranking local.");
         LoadRecords();
     }
 
@@ -130,7 +141,6 @@ public class GameManager : MonoBehaviour
         list.Find(e => !string.IsNullOrEmpty(uid)
             ? e.uid == uid
             : string.Equals(e.playerName, playerName, StringComparison.OrdinalIgnoreCase));
-
 
     public void ChangeScene(string esceneName)
     {
@@ -144,15 +154,5 @@ public class GameManager : MonoBehaviour
 #else
         Application.Quit();
 #endif
-    }
-
-    public struct RecordResult
-    {
-        public bool newBestOleada;
-        public bool newBestTimer1;
-        public bool newBestQuestions;
-        public bool newBestTimer2;
-        public bool newBestEnemysDefeated;
-        public bool newBestTimer3;
     }
 }

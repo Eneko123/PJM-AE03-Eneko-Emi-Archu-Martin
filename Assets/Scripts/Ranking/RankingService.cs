@@ -1,9 +1,7 @@
 public static class RankingService
 {
-    // Cambiar aquí por FirebaseRankingProvider cuando exista
-    public static IRankingProvider Provider = new LocalRankingProvider();
+    public static IRankingProvider Provider = new RealtimeRankingProvider();
 
-    // true si (scoreA, timeA) es mejor que (scoreB, timeB)
     public static bool IsBetter(float scoreA, float timeA, float scoreB, float timeB)
     {
         if (scoreA != scoreB) return scoreA > scoreB;   // más puntuación = mejor

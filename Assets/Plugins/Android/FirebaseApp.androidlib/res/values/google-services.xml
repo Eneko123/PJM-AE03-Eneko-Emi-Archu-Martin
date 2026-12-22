@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@string/gcm_defaultSenderId,@string/google_storage_bucket,@string/project_id,@string/google_api_key,@string/google_crash_reporting_api_key,@string/google_app_id,@string/default_web_client_id">
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@string/firebase_database_url,@string/gcm_defaultSenderId,@string/google_storage_bucket,@string/project_id,@string/google_api_key,@string/google_crash_reporting_api_key,@string/google_app_id,@string/default_android_client_id,@string/default_web_client_id">
+  <string name="firebase_database_url" translatable="false">https://emea-66fb3-default-rtdb.europe-west1.firebasedatabase.app</string>
   <string name="gcm_defaultSenderId" translatable="false">58956326844</string>
   <string name="google_storage_bucket" translatable="false">emea-66fb3.firebasestorage.app</string>
   <string name="project_id" translatable="false">emea-66fb3</string>
   <string name="google_api_key" translatable="false">AIzaSyBv1pyCOh-5oid0cRF9hsDihXMbYqTcJwQ</string>
   <string name="google_crash_reporting_api_key" translatable="false">AIzaSyBv1pyCOh-5oid0cRF9hsDihXMbYqTcJwQ</string>
   <string name="google_app_id" translatable="false">1:58956326844:android:8b00249a242929b6092db9</string>
+  <string name="default_android_client_id" translatable="false">58956326844-1iidsp0livug4hdc7hule26jrauleok9.apps.googleusercontent.com</string>
   <string name="default_web_client_id" translatable="false">58956326844-bfgmtlsd5ngo2ejft0qlft3u2kcggfir.apps.googleusercontent.com</string>
 </resources>

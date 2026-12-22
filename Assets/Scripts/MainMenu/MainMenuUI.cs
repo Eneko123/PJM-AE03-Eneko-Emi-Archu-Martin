@@ -16,6 +16,7 @@ public class MainMenuUI : MonoBehaviour
     public Button btnLogin, btnLogout;
 
     private GameManager gm;
+    private bool authBusy;
 
     void Start()
     {
@@ -48,7 +49,6 @@ public class MainMenuUI : MonoBehaviour
         GoogleSignInManager.OnSignInError -= OnGoogleError;
     }
 
-    // ---------- Nombre visible ----------
     void MostrarPanel(bool mostrar)
     {
         panelNombre.SetActive(mostrar);
@@ -69,50 +69,76 @@ public class MainMenuUI : MonoBehaviour
         bool conectado = !string.IsNullOrEmpty(gm.uid);
         btnLogin.gameObject.SetActive(!conectado);
         btnLogout.gameObject.SetActive(conectado);
-        btnLogin.interactable = true;
+        btnLogin.interactable = !authBusy;
+        SetGameButtonsInteractable(!authBusy);
         textoJugador.text = gm.HasPlayerName
             ? $"Jugador: {gm.playerName}" + (conectado ? " (Google)" : " (local)")
             : "";
     }
 
-    // ---------- Sesion ----------
+    void SetGameButtonsInteractable(bool enabled)
+    {
+        if (MG1 != null) MG1.interactable = enabled;
+        if (MG2 != null) MG2.interactable = enabled;
+        if (MG3 != null) MG3.interactable = enabled;
+        if (rankig != null) rankig.interactable = enabled;
+    }
+
     async void RestaurarSesion()
     {
-        if (!await AuthService.InitAsync()) return;
-        if (AuthService.LoggedIn) AplicarSesion();
+        authBusy = true;
+        RefrescarCuenta();
+        try
+        {
+            if (await AuthService.InitAsync() && AuthService.LoggedIn)
+                AplicarSesion();
+        }
+        finally
+        {
+            authBusy = false;
+            RefrescarCuenta();
+        }
     }
 
     void AplicarSesion()
     {
         gm.OnLoggedIn(AuthService.User.UserId, AuthService.User.DisplayName);
         if (gm.HasPlayerName) panelNombre.SetActive(false);
-        RefrescarCuenta();
     }
 
     void Login()
     {
-        btnLogin.interactable = false;                 // evita pulsaciones repetidas
         if (GoogleSignInManager.Instance == null)
         {
             Debug.LogWarning("Falta el GameObject GoogleSignInManager en la escena.");
-            btnLogin.interactable = true;
             return;
         }
-        GoogleSignInManager.Instance.StartSignIn();    // en el editor responde con OnSignInError
+        authBusy = true;
+        RefrescarCuenta();
+        GoogleSignInManager.Instance.StartSignIn();
     }
 
     async void OnGoogleToken(string idToken)
     {
-        if (await AuthService.InitAsync() && await AuthService.SignInWithGoogleAsync(idToken))
-            AplicarSesion();
-        else
-            RefrescarCuenta();                         // se mantiene el ranking local
+        try
+        {
+            if (await AuthService.InitAsync() && await AuthService.SignInWithGoogleAsync(idToken))
+                AplicarSesion();
+            else
+                Debug.LogWarning("[MainMenuUI] No se pudo autenticar en Firebase con el idToken.");
+        }
+        finally
+        {
+            authBusy = false;
+            RefrescarCuenta();
+        }
     }
 
     void OnGoogleError(string error)
     {
         Debug.LogWarning($"Google Sign-In falló: {error}");
-        RefrescarCuenta();                             // vuelve a activar el boton
+        authBusy = false;
+        RefrescarCuenta();
     }
 
     void Logout()

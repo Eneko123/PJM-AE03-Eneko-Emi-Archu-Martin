@@ -1,6 +1,7 @@
 {
   "project_info": {
     "project_number": "58956326844",
+    "firebase_url": "https://emea-66fb3-default-rtdb.europe-west1.firebasedatabase.app",
     "project_id": "emea-66fb3",
     "storage_bucket": "emea-66fb3.firebasestorage.app"
   },
@@ -13,6 +14,14 @@
         }
       },
       "oauth_client": [
+        {
+          "client_id": "58956326844-1iidsp0livug4hdc7hule26jrauleok9.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.EMEA.Games",
+            "certificate_hash": "a8de9ba3d0ce4132c1031ebceccdd710ea0478d0"
+          }
+        },
         {
           "client_id": "58956326844-bfgmtlsd5ngo2ejft0qlft3u2kcggfir.apps.googleusercontent.com",
           "client_type": 3

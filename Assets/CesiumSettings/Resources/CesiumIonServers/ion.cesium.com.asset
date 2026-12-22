@@ -15,5 +15,5 @@ MonoBehaviour:
   serverUrl: https://ion.cesium.com
   apiUrl: https://api.cesium.com
   oauth2ApplicationID: 381
-  defaultIonAccessTokenId: 417720cb-f41f-4341-8ee2-0a86aba64f85
+  defaultIonAccessTokenId: 
   defaultIonAccessToken: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJub25jZSI6IkpiZkRza0pzYjFQN0Y3MTEiLCJqdGkiOiI0MTc3MjBjYi1mNDFmLTQzNDEtOGVlMi0wYTg2YWJhNjRmODUiLCJpZCI6NTcyNDk3LCJpc3MiOiJodHRwczovL2FwaS5jZXNpdW0uY29tIiwiYXVkIjoidW5kZWZpbmVkX2RlZmF1bHQiLCJpYXQiOjE3OTc4NTE3Mjl9.7oobzokof0NTWyMqjgZFhjyAOQJjggh4CEdyhLhAL5k
