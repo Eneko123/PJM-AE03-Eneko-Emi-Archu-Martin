@@ -3269,8 +3269,8 @@ MonoBehaviour:
   btnConfirmar: {fileID: 1019649564}
   btnCambiarNombre: {fileID: 912552245}
   textoJugador: {fileID: 1761354705}
-  btnLogin: {fileID: 0}
-  btnLogout: {fileID: 0}
+  btnLogin: {fileID: 1894253507}
+  btnLogout: {fileID: 424712669}
 --- !u!1 &1844944962
 GameObject:
   m_ObjectHideFlags: 0
