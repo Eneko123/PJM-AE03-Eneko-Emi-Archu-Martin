@@ -5,6 +5,7 @@ using System.Collections.Generic;
 
 public struct RankingEntry
 {
+    public string uid;
     public string playerName;
     public float score;
     public float time;

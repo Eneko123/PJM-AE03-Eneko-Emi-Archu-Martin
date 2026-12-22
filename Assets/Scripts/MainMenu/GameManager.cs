@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -9,6 +10,7 @@ public class GameManager : MonoBehaviour
     public string playerName { get; private set; }
     public bool HasPlayerName => !string.IsNullOrWhiteSpace(playerName);
     const string NameKey = "PlayerName";
+    public string uid { get; private set; }
 
     [Header("Estadisticas del minijuego 1 (2D)")]
     [Tooltip("Oleada maxima alcanzada")]
@@ -78,8 +80,6 @@ public class GameManager : MonoBehaviour
         p.GetRanking(3, l => { var e = Mine(l); bestEnemysFrequentlyDefeated = (int)e.score; bestTimerMG3 = e.time; });
     }
 
-    RankingEntry Mine(List<RankingEntry> list) =>
-    list.Find(e => string.Equals(e.playerName, playerName, System.StringComparison.OrdinalIgnoreCase));
 
     // Llamar al pulsar "Salir" (o al terminar la partida) en cada minijuego
     public void FinishMinigame(int minigame, int score, float time)
@@ -108,8 +108,29 @@ public class GameManager : MonoBehaviour
 
         // El provider guarda solo si mejora la marca de ese jugador
         RankingService.Provider.SubmitScore(minigame,
-            new RankingEntry { playerName = playerName, score = score, time = time });
+            new RankingEntry { uid = uid, playerName = playerName, score = score, time = time });
     }
+
+    public void OnLoggedIn(string newUid, string displayName)
+    {
+        uid = newUid;
+        if (!HasPlayerName) SetPlayerName(displayName);   // nombre visible por defecto
+        RankingService.Provider = new FirebaseRankingProvider();
+        LoadRecords();
+    }
+
+    public void OnLoggedOut()
+    {
+        uid = null;
+        RankingService.Provider = new LocalRankingProvider();
+        LoadRecords();
+    }
+
+    RankingEntry Mine(List<RankingEntry> list) =>
+        list.Find(e => !string.IsNullOrEmpty(uid)
+            ? e.uid == uid
+            : string.Equals(e.playerName, playerName, StringComparison.OrdinalIgnoreCase));
+
 
     public void ChangeScene(string esceneName)
     {
